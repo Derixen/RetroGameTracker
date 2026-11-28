@@ -1,5 +1,6 @@
 import { getGames } from "../api/games.js";
 import { t } from "../i18n.js";
+import { initTableSort } from "../components/tableSort.js";
 
 export async function initDevelopers() {
   const grid = document.getElementById("developer-grid");
@@ -41,27 +42,36 @@ export async function initDevelopers() {
       grid.replaceChildren();
 
       for (const [developer, amount] of developers) {
-        const card = document.createElement("a");
-        card.className = "game-card p-5 block cursor-pointer";
-        card.href = `#/games?developer=${encodeURIComponent(developer)}`;
+        const row = document.createElement("tr");
 
-        const name = document.createElement("h2");
-        name.className = "text-xl font-bold";
-        name.textContent = developer;
+        // Developer name
+        const name = document.createElement("td");
 
-        const gameCount = document.createElement("p");
-        gameCount.className = "mt-4 text-sm font-semibold text-pink-400";
+        const link = document.createElement("a");
+        link.className = "table-name";
+        link.href = `#/games?developer=${encodeURIComponent(developer)}`;
+        link.textContent = developer;
+
+        name.append(link);
+
+        // Game count
+        const gameCount = document.createElement("td");
+        gameCount.dataset.sortValue = amount;
+
         gameCount.textContent = t(
           amount === 1 ? "developers.game_count_one" : "developers.game_count",
           { count: amount },
         );
 
-        card.append(name, gameCount);
-        grid.append(card);
+        row.append(name, gameCount);
+        grid.append(row);
       }
     }
 
     render();
+
+    // Initialize reusable table sorting
+    initTableSort(grid.closest("table"));
 
     const controller = new AbortController();
 

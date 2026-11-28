@@ -428,8 +428,10 @@
     "empty_title": "Nem található fejlesztő",
     "empty_description": "A fejlesztők akkor jelennek meg itt, amikor játékok kerülnek a gyűjteménybe.",
     "count_label": "FEJLESZTŐ",
-    "game_count": "{count} játék",
-    "game_count_one": "{count} játék"
+    "game_count": "{count}",
+    "game_count_one": "{count}",
+    "table_name": "Fejlesztő",
+    "table_games": "Játékok"
   },
   "forgot_password": {
     "eyebrow": "FIÓK HELYREÁLLÍTÁSA",
@@ -981,9 +983,12 @@
     "empty_title": "Nem található játéksorozat",
     "empty_description": "A játéksorozatok akkor jelennek meg itt, amikor bekerülnek az adatbázisba.",
     "count_label": "SOROZAT",
-    "game_count": "{count} játék",
-    "game_count_one": "{count} játék",
-    "no_description": "Nincs elérhető leírás."
+    "game_count": "{count}",
+    "game_count_one": "{count}",
+    "no_description": "Nincs elérhető leírás.",
+    "table_name": "Név",
+    "table_description": "Leírás",
+    "table_games": "Játékok"
   },
   "statistics": {
     "games": "Játékok",
@@ -1168,18 +1173,13 @@
       "eyebrow": "JÁTÉKSOROZATOK",
       "title": "Játéksorozatok",
       "subtitle": "Fedezd fel a retro játékgyűjteményem sorozatait",
-      "count_label": "SOROZAT",
-      "no_description": "Nincs elérhető leírás.",
-      "game_count": "{count} játék",
-      "game_count_one": "{count} játék"
+      "count_label": "SOROZAT"
     },
     "developers": {
       "eyebrow": "JÁTÉKSOROZATOK",
       "title": "Játéksorozatok",
       "subtitle": "Ismerd meg a retro játékgyűjteményem mögött álló fejlesztőstúdiókat",
-      "count_label": "FEJLESZTŐ",
-      "game_count": "{count} játék",
-      "game_count_one": "{count} játék"
+      "count_label": "FEJLESZTŐ"
     },
     "genres": {
       "eyebrow": "BÖNGÉSZÉS KATEGÓRIA SZERINT",

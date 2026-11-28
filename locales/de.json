@@ -427,7 +427,9 @@
   "developers": {
     "grid_aria_label": "Spieleentwickler",
     "empty_title": "Keine Entwickler gefunden",
-    "empty_description": "Entwickler werden hier angezeigt, sobald Spiele zur Sammlung hinzugefügt wurden."
+    "empty_description": "Entwickler werden hier angezeigt, sobald Spiele zur Sammlung hinzugefügt wurden.",
+    "table_name": "Entwickler",
+    "table_games": "Spiele"
   },
   "forgot_password": {
     "eyebrow": "KONTOWIEDERHERSTELLUNG",
@@ -1013,7 +1015,10 @@
     "count_label": "SPIELEREIHEN",
     "no_description": "Keine Beschreibung verfügbar.",
     "game_count_one": "{count} Spiel",
-    "game_count": "{count} Spiele"
+    "game_count": "{count} Spiele",
+    "table_name": "Name",
+    "table_description": "Beschreibung",
+    "table_games": "Spiele"
   },
   "statistics": {
     "games": "Spiele",

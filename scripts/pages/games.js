@@ -25,6 +25,73 @@ export async function initGames(params = new URLSearchParams()) {
   const selectedDeveloper = params.get("developer");
   const selectedGenre = params.get("genre");
 
+  const facets = {
+    platform: selectedPlatform || "",
+    series: selectedSeries || "",
+    developer: selectedDeveloper || "",
+    genre: selectedGenre || "",
+  };
+  const facetInputs = Object.fromEntries(
+    Object.keys(facets).map((key) => [
+      key,
+      document.getElementById(`game-filter-${key}`),
+    ]),
+  );
+  const values = (value) =>
+    (Array.isArray(value) ? value : String(value ?? "").split(","))
+      .map((v) => String(v).trim())
+      .filter(Boolean);
+  const matchesValue = (value, selected) =>
+    !selected ||
+    String(value ?? "") === selected ||
+    values(value).includes(selected);
+  function syncFacetUrl() {
+    const next = new URLSearchParams(window.location.hash.split("?")[1] || "");
+    for (const [key, value] of Object.entries(facets)) {
+      if (value) next.set(key, value);
+      else next.delete(key);
+    }
+    if (currentFilter !== "all") next.set("filter", currentFilter);
+    else next.delete("filter");
+    history.replaceState(
+      history.state,
+      "",
+      `#/games${next.size ? `?${next}` : ""}`,
+    );
+    activeFilters.hidden = true;
+    document.getElementById("page-title").textContent = originalTitle;
+    document.getElementById("page-subtitle").textContent = originalSubtitle;
+  }
+  function populateFacets() {
+    for (const [key, input] of Object.entries(facetInputs)) {
+      const options = new Map();
+      for (const game of games) {
+        if (key === "series") {
+          if (game.series_id != null)
+            options.set(
+              String(game.series_id),
+              game.series?.name ?? String(game.series_id),
+            );
+        } else {
+          for (const value of key === "platform"
+            ? [game.platform].filter(Boolean)
+            : values(game[key]))
+            options.set(value, value);
+        }
+      }
+      if (facets[key] && !options.has(facets[key]))
+        options.set(facets[key], facets[key]);
+      input.replaceChildren(input.options[0]);
+      for (const [value, label] of [...options].sort((a, b) =>
+        a[1].localeCompare(b[1]),
+      ))
+        input.add(new Option(label, value));
+      input.value = facets[key];
+    }
+  }
+
+  const originalTitle = document.getElementById("page-title").textContent;
+  const originalSubtitle = document.getElementById("page-subtitle").textContent;
   const activeFilters = document.getElementById("active-filters");
 
   activeFilters.hidden = !(
@@ -65,8 +132,20 @@ export async function initGames(params = new URLSearchParams()) {
 
   let currentSort = "title_asc";
   sortLabel.textContent = t(`games.sort.${currentSort}`);
-  let listSortColumn = "name";
-  let listSortAscending = true;
+  const sortText = (key) => {
+    const button = sortMenu.querySelector(`[data-sort="${key}"]`);
+    const translated = t(`games.sort.${key}`);
+    return translated && translated !== `games.sort.${key}`
+      ? translated
+      : button?.textContent.trim() || key;
+  };
+  const sortColumn = () =>
+    currentSort.startsWith("title_")
+      ? "name"
+      : currentSort === "recent"
+        ? null
+        : currentSort.split("_")[0];
+  const sortAscending = () => currentSort.endsWith("_asc");
   const view = document.getElementById("game-view");
 
   let currentView = localStorage.getItem("gameView") || "large";
@@ -193,7 +272,20 @@ export async function initGames(params = new URLSearchParams()) {
     yearCell.className = "px-4 py-3 text-slate-600 dark:text-slate-400";
     yearCell.textContent = game.year ?? "—";
 
-    row.append(nameCell, platformCell, statusCell, yearCell);
+    const metadataCell = (key) => {
+      const cell = document.createElement("td");
+      cell.className = "px-4 py-3 text-slate-600 dark:text-slate-300";
+      cell.textContent = values(game[key]).join(", ") || "—";
+      return cell;
+    };
+    row.append(
+      nameCell,
+      platformCell,
+      metadataCell("genre"),
+      metadataCell("developer"),
+      statusCell,
+      yearCell,
+    );
 
     function openGame() {
       if (window.location.hash.startsWith("#/games")) {
@@ -235,15 +327,14 @@ export async function initGames(params = new URLSearchParams()) {
         (currentFilter === "completed" && game.completed);
 
       const matchesPlatform =
-        !selectedPlatform || game.platform === selectedPlatform;
+        !facets.platform || game.platform === facets.platform;
 
       const matchesSeries =
-        !selectedSeries || String(game.series_id) === selectedSeries;
+        !facets.series || String(game.series_id) === facets.series;
 
-      const matchesDeveloper =
-        !selectedDeveloper || game.developer === selectedDeveloper;
+      const matchesDeveloper = matchesValue(game.developer, facets.developer);
 
-      const matchesGenre = !selectedGenre || game.genre === selectedGenre;
+      const matchesGenre = matchesValue(game.genre, facets.genre);
 
       return (
         matchesSearch &&
@@ -272,43 +363,31 @@ export async function initGames(params = new URLSearchParams()) {
         case "recent":
           return new Date(b.created_at ?? 0) - new Date(a.created_at ?? 0);
 
-        default:
-          return 0;
+        default: {
+          const key = sortColumn();
+          const getValue = (game) =>
+            key === "series"
+              ? (game.series?.name ?? "")
+              : key === "status"
+                ? game.completed
+                  ? "Completed"
+                  : game.in_progress
+                    ? "In Progress"
+                    : "Not Played"
+                : values(game[key])
+                    .sort((a, b) => a.localeCompare(b))
+                    .join(", ");
+          const left = getValue(a),
+            right = getValue(b);
+          if (!left || !right)
+            return left ? -1 : right ? 1 : a.title.localeCompare(b.title);
+          return (
+            (sortAscending() ? 1 : -1) * left.localeCompare(right) ||
+            a.title.localeCompare(b.title)
+          );
+        }
       }
     });
-
-    if (currentView === "list" && listSortColumn !== null) {
-      filtered.sort((a, b) => {
-        let comparison = 0;
-
-        switch (listSortColumn) {
-          case "name":
-            comparison = a.title.localeCompare(b.title);
-            break;
-
-          case "platform":
-            comparison = (a.platform ?? "").localeCompare(b.platform ?? "");
-            break;
-
-          case "status": {
-            const getStatus = (game) => {
-              if (game.completed) return "Completed";
-              if (game.in_progress) return "In Progress";
-              return "Not Played";
-            };
-
-            comparison = getStatus(a).localeCompare(getStatus(b));
-            break;
-          }
-
-          case "year":
-            comparison = (a.year ?? 9999) - (b.year ?? 9999);
-            break;
-        }
-
-        return listSortAscending ? comparison : -comparison;
-      });
-    }
 
     grid.replaceChildren();
     gameListBody.replaceChildren();
@@ -339,13 +418,13 @@ export async function initGames(params = new URLSearchParams()) {
 
   function updateListSortHeaders() {
     document.querySelectorAll("[data-list-sort]").forEach((button) => {
-      const isActive = button.dataset.listSort === listSortColumn;
+      const isActive = button.dataset.listSort === sortColumn();
       const header = button.closest("th");
 
       if (header) {
         header.setAttribute(
           "aria-sort",
-          isActive ? (listSortAscending ? "ascending" : "descending") : "none",
+          isActive ? (sortAscending() ? "ascending" : "descending") : "none",
         );
       }
       const icon = button.querySelector("i, svg");
@@ -356,7 +435,7 @@ export async function initGames(params = new URLSearchParams()) {
         icon.setAttribute(
           "data-lucide",
           isActive
-            ? listSortAscending
+            ? sortAscending()
               ? "arrow-up"
               : "arrow-down"
             : "arrow-down-up",
@@ -373,30 +452,42 @@ export async function initGames(params = new URLSearchParams()) {
       () => {
         const column = button.dataset.listSort;
 
-        if (listSortColumn === column) {
-          listSortAscending = !listSortAscending;
-        } else {
-          listSortColumn = column;
-          listSortAscending = true;
-        }
-
-        if (listSortColumn === "name") {
-          currentSort = listSortAscending ? "title_asc" : "title_desc";
-          sortLabel.textContent = t(`games.sort.${currentSort}`);
-        } else if (listSortColumn === "year") {
-          currentSort = listSortAscending ? "year_asc" : "year_desc";
-          sortLabel.textContent = t(`games.sort.${currentSort}`);
-        }
-
+        const key = column === "name" ? "title" : column;
+        currentSort = `${key}_${sortColumn() === column && sortAscending() ? "desc" : "asc"}`;
+        sortLabel.textContent = sortText(currentSort);
         updateListSortHeaders();
-        renderGames();
-
         renderGames();
       },
       { signal },
     );
   });
 
+  for (const [key, input] of Object.entries(facetInputs)) {
+    input.addEventListener(
+      "change",
+      () => {
+        facets[key] = input.value;
+        syncFacetUrl();
+        renderGames();
+      },
+      { signal },
+    );
+  }
+  document.getElementById("game-filter-reset").addEventListener(
+    "click",
+    () => {
+      for (const [key, input] of Object.entries(facetInputs)) {
+        facets[key] = "";
+        input.value = "";
+      }
+      syncFacetUrl();
+      search.value = "";
+
+      if (sidebarSearch) sidebarSearch.value = "";
+      renderGames();
+    },
+    { signal },
+  );
   search.addEventListener("input", renderGames, { signal });
   sortButton.addEventListener(
     "click",
@@ -413,21 +504,7 @@ export async function initGames(params = new URLSearchParams()) {
       "click",
       () => {
         currentSort = button.dataset.sort;
-        sortLabel.textContent = t(`games.sort.${currentSort}`);
-
-        const sortMapping = {
-          title_asc: ["name", true],
-          title_desc: ["name", false],
-          year_asc: ["year", true],
-          year_desc: ["year", false],
-        };
-
-        if (sortMapping[currentSort]) {
-          [listSortColumn, listSortAscending] = sortMapping[currentSort];
-        } else {
-          // Recently Added uses the existing sorting logic.
-          listSortColumn = null;
-        }
+        sortLabel.textContent = sortText(currentSort);
 
         updateListSortHeaders();
 
@@ -478,6 +555,7 @@ export async function initGames(params = new URLSearchParams()) {
       "click",
       () => {
         currentFilter = button.dataset.filter;
+        syncFacetUrl();
 
         document.querySelectorAll("[data-filter]").forEach((item) => {
           item.classList.toggle("selected", item === button);
@@ -498,6 +576,26 @@ export async function initGames(params = new URLSearchParams()) {
       year: game.release_year,
     }));
 
+    const seriesIds = [
+      ...new Set(
+        games
+          .filter((game) => game.series_id != null && !game.series?.name)
+          .map((game) => game.series_id),
+      ),
+    ];
+    if (seriesIds.length) {
+      const { data: seriesRows, error } = await supabase
+        .from("series")
+        .select("id,name")
+        .in("id", seriesIds);
+      if (error) console.error("Failed to load series names:", error);
+      const names = new Map(
+        (seriesRows ?? []).map((row) => [String(row.id), row.name]),
+      );
+      for (const game of games)
+        if (!game.series?.name && names.has(String(game.series_id)))
+          game.series = { name: names.get(String(game.series_id)) };
+    }
     if (selectedSeries) {
       const selectedGame = games.find(
         (game) => String(game.series_id) === selectedSeries,
@@ -537,6 +635,7 @@ export async function initGames(params = new URLSearchParams()) {
         clearParams.toString() ? `#/games?${clearParams}` : "#/games";
     }
 
+    populateFacets();
     renderGames();
   } catch (error) {
     console.error("Failed to load games:", error);

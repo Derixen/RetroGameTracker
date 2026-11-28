@@ -100,6 +100,7 @@ export async function initGameDetails(params = new URLSearchParams()) {
     } = await supabase.auth.getUser();
     if (authError) throw authError;
     const canManageGame = user !== null && game.user_id === user.id;
+
     // ==========================================
     // GAME COMPLETION HISTORY
     // ==========================================
@@ -821,16 +822,12 @@ export async function initGameDetails(params = new URLSearchParams()) {
             // Edit completion
             const editButton = document.createElement("button");
             editButton.type = "button";
-            editButton.textContent = "✎";
-            editButton.title = t("game_details.history.edit");
+            editButton.innerHTML = '<i data-lucide="pencil"></i>';
             editButton.setAttribute(
               "aria-label",
               t("game_details.history.edit"),
             );
-            editButton.className =
-              "self-start rounded-lg border border-slate-700 " +
-              "px-3 py-2 text-slate-400 transition " +
-              "hover:border-pink-500 hover:text-pink-400";
+            editButton.className = "btn-edit";
             editButton.addEventListener("click", () => {
               editingCompletionId = completion.id;
               document.getElementById("completion-year").value =
@@ -862,16 +859,12 @@ export async function initGameDetails(params = new URLSearchParams()) {
             // Delete completion
             const deleteButton = document.createElement("button");
             deleteButton.type = "button";
-            deleteButton.textContent = "🗑";
-            deleteButton.title = t("game_details.history.delete");
+            deleteButton.innerHTML = '<i data-lucide="trash-2"></i>';
             deleteButton.setAttribute(
               "aria-label",
               t("game_details.history.delete"),
             );
-            deleteButton.className =
-              "self-start rounded-lg border border-slate-700 " +
-              "px-3 py-2 text-slate-400 transition " +
-              "hover:border-red-500 hover:text-red-400";
+            deleteButton.className = "btn-delete";
             deleteButton.addEventListener("click", async () => {
               const confirmed = await confirmDialog({
                 title: t("game_details.history.delete_title"),
@@ -945,9 +938,8 @@ export async function initGameDetails(params = new URLSearchParams()) {
       memoryImageDisplay.removeAttribute("src");
       if (currentMemory) {
         memoryText.textContent = currentMemory.memory;
-        memoryYearText.textContent = currentMemory.played_year
-          ? `${currentMemory.played_year}`
-          : "";
+        memoryYearText.textContent = currentMemory.played_year ?? "";
+        memoryYear.hidden = !currentMemory.played_year;
         if (currentMemory.image_path) {
           const imagePath = currentMemory.image_path;
           const { data, error } = await supabase.storage
@@ -1181,18 +1173,9 @@ export async function initGameDetails(params = new URLSearchParams()) {
           // Edit link
           const editButton = document.createElement("button");
           editButton.type = "button";
+          editButton.innerHTML = '<i data-lucide="pencil"></i>';
           editButton.title = t("game_details.common.edit");
-          editButton.className =
-            "inline-flex items-center gap-2 rounded-lg " +
-            "border border-cyan-500/30 px-3 py-2 text-sm " +
-            "text-cyan-400 transition hover:border-cyan-400 " +
-            "hover:bg-cyan-500/10";
-          const editIcon = document.createElement("i");
-          editIcon.setAttribute("data-lucide", "pencil");
-          editIcon.className = "h-4 w-4";
-          const editLabel = document.createElement("span");
-          editLabel.textContent = t("game_details.common.edit");
-          editButton.append(editIcon, editLabel);
+          editButton.className = "btn-edit";
           editButton.addEventListener("click", () => {
             editingGameLinkId = link.id;
             gameLinkForm.reset();
@@ -1206,17 +1189,8 @@ export async function initGameDetails(params = new URLSearchParams()) {
           const deleteButton = document.createElement("button");
           deleteButton.type = "button";
           deleteButton.title = t("game_details.common.delete");
-          deleteButton.className =
-            "inline-flex items-center gap-2 rounded-lg " +
-            "border border-red-500/30 px-3 py-2 text-sm " +
-            "text-red-400 transition hover:border-red-500 " +
-            "hover:bg-red-500/10";
-          const deleteIcon = document.createElement("i");
-          deleteIcon.setAttribute("data-lucide", "trash-2");
-          deleteIcon.className = "h-4 w-4";
-          const deleteLabel = document.createElement("span");
-          deleteLabel.textContent = t("game_details.common.delete");
-          deleteButton.append(deleteIcon, deleteLabel);
+          deleteButton.innerHTML = '<i data-lucide="trash-2"></i>';
+          deleteButton.className = "btn-delete";
           deleteButton.addEventListener("click", async () => {
             const confirmed = await confirmDialog({
               title: t("game_details.links.delete_title"),

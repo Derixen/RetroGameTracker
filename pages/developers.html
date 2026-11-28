@@ -1,9 +1,23 @@
-<section
-  id="developer-grid"
-  class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
-  aria-label="Game developers"
-  data-i18n-aria-label="developers.grid_aria_label"
-></section>
+<div class="table-container">
+  <table
+    class="app-table"
+    aria-label="Game developers"
+    data-i18n-aria-label="developers.grid_aria_label"
+  >
+    <thead>
+      <tr>
+        <th data-sort="text">
+          <span data-i18n="developers.table_name">Developer</span>
+        </th>
+        <th data-sort="number">
+          <span data-i18n="developers.table_games">Games</span>
+        </th>
+      </tr>
+    </thead>
+
+    <tbody id="developer-grid"></tbody>
+  </table>
+</div>
 
 <div id="developer-empty" class="empty-state" hidden>
   <div class="empty-icon">🎮</div>

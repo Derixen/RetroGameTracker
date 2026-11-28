@@ -24,19 +24,19 @@
     </a>
   </div>
 
-  <div id="active-series-filter" hidden>
-    <div id="active-developer-filter" hidden>
-      <a
-        id="clear-developer-filter"
-        href="#/games"
-        class="inline-flex items-center gap-2 rounded-lg border border-pink-500/30 bg-pink-500/10 px-4 py-2 text-sm text-pink-400 hover:bg-pink-500/20"
-      >
-        <span id="active-developer-name"></span>
-        <span aria-hidden="true">×</span>
-        <span class="sr-only">Clear developer filter</span>
-      </a>
-    </div>
+  <div id="active-developer-filter" hidden>
+    <a
+      id="clear-developer-filter"
+      href="#/games"
+      class="inline-flex items-center gap-2 rounded-lg border border-pink-500/30 bg-pink-500/10 px-4 py-2 text-sm text-pink-400 hover:bg-pink-500/20"
+    >
+      <span id="active-developer-name"></span>
+      <span aria-hidden="true">×</span>
+      <span class="sr-only">Clear developer filter</span>
+    </a>
+  </div>
 
+  <div id="active-series-filter" hidden>
     <a
       id="clear-series-filter"
       href="#/games"
@@ -120,6 +120,39 @@
         <button data-sort="year_asc" data-i18n="games.sort.year_asc">
           Year: Oldest
         </button>
+        <button data-sort="platform_asc" data-i18n="games.sort.platform_asc">
+          Platform: A–Z
+        </button>
+        <button data-sort="platform_desc" data-i18n="games.sort.platform_desc">
+          Platform: Z–A
+        </button>
+        <button data-sort="genre_asc" data-i18n="games.sort.genre_asc">
+          Genre: A–Z
+        </button>
+        <button data-sort="genre_desc" data-i18n="games.sort.genre_desc">
+          Genre: Z–A
+        </button>
+        <button data-sort="developer_asc" data-i18n="games.sort.developer_asc">
+          Developer: A–Z
+        </button>
+        <button
+          data-sort="developer_desc"
+          data-i18n="games.sort.developer_desc"
+        >
+          Developer: Z–A
+        </button>
+        <button data-sort="series_asc" data-i18n="games.sort.series_asc">
+          Series: A–Z
+        </button>
+        <button data-sort="series_desc" data-i18n="games.sort.series_desc">
+          Series: Z–A
+        </button>
+        <button data-sort="status_asc" data-i18n="games.sort.status_asc">
+          Status: A–Z
+        </button>
+        <button data-sort="status_desc" data-i18n="games.sort.status_desc">
+          Status: Z–A
+        </button>
         <button data-sort="recent" data-i18n="games.sort.recent">
           Recently Added
         </button>
@@ -161,6 +194,14 @@
       class="theme-input py-2 pl-10 pr-4"
     />
   </div>
+  <button
+    id="game-filter-reset"
+    type="button"
+    class="filter-pill"
+    data-i18n="games.facets.reset"
+  >
+    ⟲
+  </button>
   <a
     href="#/admin/add-game"
     class="btn-primary inline-flex items-center gap-2 whitespace-nowrap px-4 py-2 text-sm"
@@ -169,6 +210,39 @@
     <span data-i18n="games.add_game">Add Game</span>
   </a>
 </div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+  <select
+    id="game-filter-platform"
+    class="theme-input w-full sm:w-auto py-2 px-3"
+    aria-label="Platform"
+  >
+    <option value="" data-i18n="games.facets.platform">All Platforms</option>
+  </select>
+  <select
+    id="game-filter-genre"
+    class="theme-input w-full sm:w-auto py-2 px-3"
+    aria-label="Genre"
+  >
+    <option value="" data-i18n="games.facets.genre">All Genres</option>
+  </select>
+  <select
+    id="game-filter-developer"
+    class="theme-input w-full sm:w-auto py-2 px-3"
+    aria-label="Developer"
+  >
+    <option value="" data-i18n="games.facets.developer">All Developers</option>
+  </select>
+  <select
+    id="game-filter-series"
+    class="theme-input w-full sm:w-auto py-2 px-3"
+    aria-label="Series"
+  >
+    <option value="" data-i18n="games.facets.series">All Series</option>
+  </select>
+</div>
+<div
+  class="w-full border-t border-slate-200 dark:border-slate-700 my-4 mb-6"
+></div>
 <section id="game-grid" class="game-grid" aria-label="Games"></section>
 
 <!-- List View -->
@@ -187,7 +261,8 @@
             data-list-sort="name"
             class="inline-flex items-center gap-2 hover:text-sky-400"
           >
-            Name <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+            <span data-i18n="games.columns.name">Name</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
           </button>
         </th>
         <th class="px-4 py-3 font-semibold text-slate-300">
@@ -196,7 +271,28 @@
             data-list-sort="platform"
             class="inline-flex items-center gap-2 hover:text-sky-400"
           >
-            Platform <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+            <span data-i18n="games.columns.platform">Platform</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+          </button>
+        </th>
+        <th class="px-4 py-3 font-semibold text-slate-300">
+          <button
+            type="button"
+            data-list-sort="genre"
+            class="inline-flex items-center gap-2 hover:text-sky-400"
+          >
+            <span data-i18n="games.columns.genre">Genre</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+          </button>
+        </th>
+        <th class="px-4 py-3 font-semibold text-slate-300">
+          <button
+            type="button"
+            data-list-sort="developer"
+            class="inline-flex items-center gap-2 hover:text-sky-400"
+          >
+            <span data-i18n="games.columns.developer">Developer</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
           </button>
         </th>
         <th class="px-4 py-3 font-semibold text-slate-300">
@@ -205,7 +301,8 @@
             data-list-sort="status"
             class="inline-flex items-center gap-2 hover:text-sky-400"
           >
-            Status <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+            <span data-i18n="games.columns.status">Status</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
           </button>
         </th>
         <th class="px-4 py-3 font-semibold text-slate-300">
@@ -214,7 +311,8 @@
             data-list-sort="year"
             class="inline-flex items-center gap-2 hover:text-sky-400"
           >
-            Year <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
+            <span data-i18n="games.columns.year">Year</span>
+            <i data-lucide="arrow-down-up" class="h-4 w-4"></i>
           </button>
         </th>
       </tr>

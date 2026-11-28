@@ -59,16 +59,20 @@
           <a
             id="detail-edit"
             href="#/admin/games"
-            class="btn-secondary px-3 py-2 text-sm"
+            class="btn-edit"
+            title="Edit"
+            aria-label="Edit"
           >
-            <i data-lucide="pencil" class="h-4 w-4"></i>
+            <i data-lucide="pencil"></i>
           </a>
           <button
             id="detail-delete"
             type="button"
-            class="hidden rounded-lg border border-red-500/40 px-3 py-2 text-sm font-semibold text-red-400 transition hover:bg-red-500/10"
+            class="hidden btn-delete"
+            title="Delete"
+            aria-label="Delete"
           >
-            <i data-lucide="trash-2" class="h-4 w-4"></i>
+            <i data-lucide="trash-2"></i>
           </button>
         </div>
       </div>
@@ -373,22 +377,20 @@
         id="memory-edit"
         type="button"
         title="Edit memory"
-        class="inline-flex items-center gap-2 rounded-lg border border-cyan-500/30 px-3 py-2 text-sm text-cyan-400 transition hover:border-cyan-400 hover:bg-cyan-500/10"
+        class="btn-edit"
         hidden
       >
         <i data-lucide="pencil" class="h-4 w-4"></i>
-        <span data-i18n="game_details.common.edit">Edit</span>
       </button>
 
       <button
         id="memory-delete"
         type="button"
         title="Delete memory"
-        class="inline-flex items-center gap-2 rounded-lg border border-red-500/30 px-3 py-2 text-sm text-red-400 transition hover:border-red-500 hover:bg-red-500/10"
+        class="btn-delete"
         hidden
       >
-        <i data-lucide="trash-2" class="h-4 w-4"></i>
-        <span data-i18n="game_details.common.delete">Delete</span>
+        <i data-lucide="trash-2"></i>
       </button>
     </div>
   </div>
@@ -439,10 +441,13 @@
   <div id="memory-content" hidden>
     <div
       id="memory-year"
-      class="mb-4 inline-flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/60 px-3 py-1.5 text-sm text-slate-300"
+      class="mb-4 inline-flex items-center gap-2 rounded-lg border border-pink-300/50 bg-pink-50 px-3 py-1.5 text-sm font-semibold text-pink-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
       hidden
     >
-      <i data-lucide="calendar-days" class="h-4 w-4 text-pink-400"></i>
+      <i
+        data-lucide="calendar-days"
+        class="h-4 w-4 text-pink-600 dark:text-pink-400"
+      ></i>
       <span id="memory-year-text"></span>
     </div>
 

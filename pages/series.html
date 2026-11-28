@@ -1,9 +1,16 @@
-<section
-  id="series-grid"
-  class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3"
-  aria-label="Game series"
-  data-i18n-aria-label="series.grid_aria_label"
-></section>
+<div class="table-container">
+  <table class="app-table">
+    <thead>
+      <tr>
+        <th data-sort="text">Name</th>
+        <th data-sort="text">Description</th>
+        <th data-sort="number">Games</th>
+      </tr>
+    </thead>
+
+    <tbody id="series-grid"></tbody>
+  </table>
+</div>
 
 <div id="series-empty" class="empty-state" hidden>
   <div class="empty-icon">🎮</div>

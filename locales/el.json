@@ -427,7 +427,9 @@
   "developers": {
     "grid_aria_label": "Δημιουργοί παιχνιδιών",
     "empty_title": "Δεν βρέθηκαν δημιουργοί",
-    "empty_description": "Οι δημιουργοί θα εμφανιστούν εδώ μόλις προστεθούν παιχνίδια στη συλλογή."
+    "empty_description": "Οι δημιουργοί θα εμφανιστούν εδώ μόλις προστεθούν παιχνίδια στη συλλογή.",
+    "table_name": "Δημιουργός",
+    "table_games": "Παιχνίδια"
   },
   "forgot_password": {
     "eyebrow": "ΑΝΑΚΤΗΣΗ ΛΟΓΑΡΙΑΣΜΟΥ",
@@ -1013,7 +1015,10 @@
     "count_label": "ΣΕΙΡΕΣ",
     "no_description": "Δεν υπάρχει διαθέσιμη περιγραφή.",
     "game_count_one": "{count} παιχνίδι",
-    "game_count": "{count} παιχνίδια"
+    "game_count": "{count} παιχνίδια",
+    "table_name": "Όνομα",
+    "table_description": "Περιγραφή",
+    "table_games": "Παιχνίδια"
   },
   "statistics": {
     "games": "Παιχνίδια",
