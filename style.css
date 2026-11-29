@@ -680,6 +680,10 @@ video {
   z-index: 50;
 }
 
+.col-span-2 {
+  grid-column: span 2 / span 2;
+}
+
 .mx-auto {
   margin-left: auto;
   margin-right: auto;
@@ -6116,6 +6120,10 @@ html {
     margin-left: auto;
   }
 
+  .sm\:flex {
+    display: flex;
+  }
+
   .sm\:h-28 {
     height: 7rem;
   }
@@ -6156,12 +6164,20 @@ html {
     flex-direction: row;
   }
 
+  .sm\:flex-wrap {
+    flex-wrap: wrap;
+  }
+
   .sm\:flex-nowrap {
     flex-wrap: nowrap;
   }
 
   .sm\:items-center {
     align-items: center;
+  }
+
+  .sm\:gap-4 {
+    gap: 1rem;
   }
 
   .sm\:border-t-0 {

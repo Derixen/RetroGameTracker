@@ -99,11 +99,13 @@
 
   <div class="w-full border-t border-[var(--table-border)] my-4"></div>
 
-  <div class="flex flex-wrap items-center gap-4">
+  <div
+    class="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center sm:gap-4"
+  >
     <button
       id="save-series"
       type="submit"
-      class="btn-primary px-5 py-3 text-sm"
+      class="btn-primary w-full px-5 py-3 text-sm sm:w-auto"
       data-i18n="admin_add_series.save_series"
     >
       Save Series
@@ -111,13 +113,18 @@
 
     <a
       href="#/series"
-      class="btn-secondary px-5 py-3 text-sm"
+      class="btn-secondary w-full px-5 py-3 text-center text-sm sm:w-auto"
       data-i18n="admin_add_series.cancel"
     >
       Cancel
     </a>
 
-    <button id="delete-series" type="button" class="btn-danger ml-auto" hidden>
+    <button
+      id="delete-series"
+      type="button"
+      class="btn-danger col-span-2 w-full sm:ml-auto sm:w-auto"
+      hidden
+    >
       Delete Series
     </button>
   </div>
