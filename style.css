@@ -648,8 +648,16 @@ video {
   inset: 1.5rem;
 }
 
+.left-0 {
+  left: 0px;
+}
+
 .left-3 {
   left: 0.75rem;
+}
+
+.right-0 {
+  right: 0px;
 }
 
 .right-4 {
@@ -662,14 +670,6 @@ video {
 
 .top-4 {
   top: 1rem;
-}
-
-.left-0 {
-  left: 0px;
-}
-
-.right-0 {
-  right: 0px;
 }
 
 .top-full {
@@ -1081,10 +1081,6 @@ video {
 
 .\!cursor-pointer {
   cursor: pointer !important;
-}
-
-.cursor-default {
-  cursor: default;
 }
 
 .cursor-not-allowed {
@@ -5765,6 +5761,46 @@ html {
   display: none;
 }
 
+/* ========================================
+   IN-PAGE ACTION LOADING OVERLAY
+======================================== */
+
+#action-loading-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(14, 14, 34, 0.45);
+  -webkit-backdrop-filter: blur(3px);
+          backdrop-filter: blur(3px);
+  cursor: wait;
+  pointer-events: auto;
+  animation: actionOverlayFadeIn 0.2s ease;
+}
+
+#action-loading-overlay .loading-indicator {
+  margin: 0;
+  cursor: wait;
+}
+
+/* Light theme */
+
+:root[data-theme="light"] #action-loading-overlay {
+  background: rgba(100, 116, 139, 0.25);
+}
+
+@keyframes actionOverlayFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .file\:mr-3::file-selector-button {
   margin-right: 0.75rem;
 }
@@ -5924,6 +5960,10 @@ html {
   border-color: rgb(239 68 68 / 0.5);
 }
 
+.hover\:bg-cyan-500\/10:hover {
+  background-color: rgb(6 182 212 / 0.1);
+}
+
 .hover\:bg-pink-200:hover {
   --tw-bg-opacity: 1;
   background-color: rgb(251 207 232 / var(--tw-bg-opacity, 1));
@@ -5972,10 +6012,6 @@ html {
 
 .hover\:bg-slate-800\/60:hover {
   background-color: rgb(30 41 59 / 0.6);
-}
-
-.hover\:bg-cyan-500\/10:hover {
-  background-color: rgb(6 182 212 / 0.1);
 }
 
 .hover\:text-cyan-300:hover {

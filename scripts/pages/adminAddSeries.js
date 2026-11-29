@@ -1,6 +1,10 @@
 import { supabase } from "../supabase.js";
 import { confirmDialog } from "../components/confirmDialog.js";
 import { t } from "../i18n.js";
+import {
+  showLoadingOverlay,
+  hideLoadingOverlay,
+} from "../components/loadingOverlay.js";
 
 export async function initAdminAddSeries(params = new URLSearchParams()) {
   const form = document.getElementById("add-series-form");
@@ -219,6 +223,120 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
     }
   }
 
+  async function loadSeriesGames() {
+    const { data: games, error: gamesError } = await supabase
+      .from("games")
+      .select("id, title, release_year, cover_url")
+      .eq("series_id", seriesId)
+      .order("title");
+
+    if (gamesError) throw gamesError;
+
+    gameCount = games.length;
+    updateGameCount();
+
+
+    gamesList.replaceChildren();
+
+    if (games.length === 0) {
+      showEmptyMessage();
+    }
+
+    for (const game of games) {
+      const row = document.createElement("div");
+      row.className = "game-card cursor-pointer flex items-center gap-4 p-3";
+      row.addEventListener("click", (event) => {
+        if (event.target.closest("button")) return;
+
+        sessionStorage.setItem("gameDetailsReturnUrl", window.location.hash);
+
+        window.location.hash = `#/game?id=${encodeURIComponent(game.id)}`;
+      });
+      if (game.cover_url) {
+        const cover = document.createElement("img");
+        cover.src = game.cover_url;
+        cover.alt = "";
+        cover.className = "h-16 w-12 shrink-0 rounded object-cover";
+        row.append(cover);
+      }
+
+      const details = document.createElement("div");
+      details.className = "min-w-0 flex-1";
+
+      const title = document.createElement("p");
+      title.className = "truncate font-semibold";
+      title.textContent = game.title;
+
+      const year = document.createElement("p");
+      year.className = "table-muted text-xs";
+      year.textContent = game.release_year ?? "";
+
+      details.append(title, year);
+      row.append(details);
+
+      const removeButton = document.createElement("button");
+      removeButton.type = "button";
+      removeButton.dataset.seriesRemove = "true";
+      removeButton.textContent = t("admin_add_series.remove");
+      removeButton.className = "btn-table-delete";
+
+      removeButton.addEventListener("click", async () => {
+        const confirmed = await confirmDialog({
+          title: t("admin_add_series.remove_title"),
+          message: t("admin_add_series.remove_message", {
+            name: game.title,
+          }),
+          confirmText: t("admin_add_series.remove"),
+        });
+
+        if (!confirmed) return;
+
+        if (isSaving) return;
+        isSaving = true;
+        removeButton.disabled = true;
+        showLoadingOverlay();
+        let failure = null;
+
+        try {
+          const { data, error } = await supabase
+            .from("games")
+            .update({ series_id: null })
+            .eq("id", game.id)
+            .eq("series_id", seriesId)
+            .select("id");
+
+          if (error || !data?.length) {
+            throw new Error(error?.message ?? t("admin_add_series.check_permissions"));
+          }
+
+          row.remove();
+          gameCount--;
+          updateGameCount();
+          if (gameCount === 0) showEmptyMessage();
+        } catch (error) {
+          failure = error;
+        } finally {
+          hideLoadingOverlay();
+          isSaving = false;
+          removeButton.disabled = false;
+        }
+
+        if (failure) {
+          await confirmDialog({
+            title: t("admin_add_series.remove_failed_title"),
+            message: failure.message,
+            alertOnly: true,
+          });
+        }
+      });
+
+      row.append(removeButton);
+      gamesList.append(row);
+    }
+
+    gamesSection.hidden = false;
+  }
+
   if (isEditing) {
     updateHeading();
 
@@ -246,113 +364,11 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         showImage(oldImageUrl);
       }
 
-      const { data: games, error: gamesError } = await supabase
-        .from("games")
-        .select("id, title, release_year, cover_url")
-        .eq("series_id", seriesId)
-        .order("title");
-
-      if (gamesError) throw gamesError;
-
-      gameCount = games.length;
-      updateGameCount();
-
       deleteButton.hidden = false;
       deleteButton.textContent = t("admin_series.delete_confirm");
       deleteButton.addEventListener("click", deleteSeries);
 
-      gamesList.replaceChildren();
-
-      if (games.length === 0) {
-        showEmptyMessage();
-      }
-
-      for (const game of games) {
-        const row = document.createElement("div");
-        row.className = "game-card cursor-pointer flex items-center gap-4 p-3";
-        row.addEventListener("click", (event) => {
-          if (event.target.closest("button")) return;
-
-          sessionStorage.setItem("gameDetailsReturnUrl", window.location.hash);
-
-          window.location.hash = `#/game?id=${encodeURIComponent(game.id)}`;
-        });
-        if (game.cover_url) {
-          const cover = document.createElement("img");
-          cover.src = game.cover_url;
-          cover.alt = "";
-          cover.className = "h-16 w-12 shrink-0 rounded object-cover";
-          row.append(cover);
-        }
-
-        const details = document.createElement("div");
-        details.className = "min-w-0 flex-1";
-
-        const title = document.createElement("p");
-        title.className = "truncate font-semibold";
-        title.textContent = game.title;
-
-        const year = document.createElement("p");
-        year.className = "table-muted text-xs";
-        year.textContent = game.release_year ?? "";
-
-        details.append(title, year);
-        row.append(details);
-
-        const removeButton = document.createElement("button");
-        removeButton.type = "button";
-        removeButton.dataset.seriesRemove = "true";
-        removeButton.textContent = t("admin_add_series.remove");
-        removeButton.className = "btn-table-delete";
-
-        removeButton.addEventListener("click", async () => {
-          const confirmed = await confirmDialog({
-            title: t("admin_add_series.remove_title"),
-            message: t("admin_add_series.remove_message", {
-              name: game.title,
-            }),
-            confirmText: t("admin_add_series.remove"),
-          });
-
-          if (!confirmed) return;
-
-          removeButton.disabled = true;
-
-          const { data, error } = await supabase
-            .from("games")
-            .update({ series_id: null })
-            .eq("id", game.id)
-            .eq("series_id", seriesId)
-            .select("id");
-
-          if (error || !data?.length) {
-            removeButton.disabled = false;
-
-            await confirmDialog({
-              title: t("admin_add_series.remove_failed_title"),
-              message:
-                error?.message ?? t("admin_add_series.check_permissions"),
-              alertOnly: true,
-            });
-
-            return;
-          }
-
-          row.remove();
-
-          gameCount--;
-          updateGameCount();
-
-          if (gameCount === 0) {
-            showEmptyMessage();
-          }
-        });
-
-        row.append(removeButton);
-        gamesList.append(row);
-      }
-
-      gamesSection.hidden = false;
+      await loadSeriesGames();
     } catch (error) {
       console.error("Failed to load series:", error);
       errorMessage.textContent = error.message;
@@ -463,8 +479,13 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
     addButton.addEventListener("click", async () => {
       if (!selectedGame || isSaving) return;
 
+      isSaving = true;
       addButton.disabled = true;
       searchInput.disabled = true;
+      searchResults.hidden = true;
+      showLoadingOverlay();
+      let failure = null;
+      let assigned = false;
 
       try {
         const { data, error } = await supabase
@@ -475,25 +496,29 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
           .select("id");
 
         if (error || !data?.length) {
-          throw new Error(
-            error?.message ?? t("admin_add_series.check_permissions"),
-          );
+          throw new Error(error?.message ?? t("admin_add_series.check_permissions"));
         }
 
+        assigned = true;
+        availableGames = availableGames.filter((game) => game.id !== selectedGame.id);
         selectedGame = null;
         searchInput.value = "";
-        searchResults.hidden = true;
-
-        window.dispatchEvent(new HashChangeEvent("hashchange"));
+        await loadSeriesGames();
       } catch (error) {
-        await confirmDialog({
-          title: t("admin_add_series.add_failed_title"),
-          message: error.message,
-          alertOnly: true,
-        });
+        failure = error;
       } finally {
+        hideLoadingOverlay();
+        isSaving = false;
         searchInput.disabled = false;
         addButton.disabled = !selectedGame;
+      }
+
+      if (failure) {
+        await confirmDialog({
+          title: assigned ? t("admin_add_series.search_failed_title") : t("admin_add_series.add_failed_title"),
+          message: failure.message,
+          alertOnly: true,
+        });
       }
     });
   }
