@@ -1,3 +1,4 @@
+import { supabase } from "../supabase.js";
 import { getRetroResources } from "../api/retroResources.js";
 import { t } from "../i18n.js";
 
@@ -19,64 +20,12 @@ export async function initRetroResources() {
 
   let resources = [];
   let descriptions = {};
-  let sortColumn = "name";
-  let sortAscending = true;
-
-  const columns = ["name", "category", "description"];
-  const headers = tableBody.closest("table")?.querySelectorAll("th");
-
-  // The i18n system should keep <html lang="..."> in sync with its active language.
   function getCurrentLanguage() {
     return (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   }
-
   function getDescription(resource) {
-    const translated =
-      descriptions[String(resource.id)]?.[getCurrentLanguage()];
-    return typeof translated === "string" && translated.trim()
-      ? translated
-      : resource.description || "";
+    return descriptions[String(resource.id)]?.[getCurrentLanguage()] || resource.description || "";
   }
-
-  // Enable sorting by clicking table headings.
-  headers?.forEach((header, index) => {
-    const column = columns[index];
-    if (!column) return;
-
-    header.tabIndex = 0;
-    header.setAttribute("role", "button");
-    header.setAttribute("aria-sort", "none");
-    header.classList.add("cursor-pointer", "select-none");
-
-    const changeSort = () => {
-      if (sortColumn === column) {
-        sortAscending = !sortAscending;
-      } else {
-        sortColumn = column;
-        sortAscending = true;
-      }
-
-      headers.forEach((item) => {
-        item.removeAttribute("aria-sort");
-      });
-
-      header.setAttribute(
-        "aria-sort",
-        sortAscending ? "ascending" : "descending",
-      );
-
-      render();
-    };
-
-    header.addEventListener("click", changeSort);
-
-    header.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        changeSort();
-      }
-    });
-  });
 
   function render() {
     const query = searchInput?.value.trim().toLocaleLowerCase() || "";
@@ -97,54 +46,42 @@ export async function initRetroResources() {
       return matchesCategory && matchesSearch;
     });
 
-    filtered.sort((a, b) => {
-      const aValue = String(
-        sortColumn === "description"
-          ? getDescription(a)
-          : (a[sortColumn] ?? ""),
-      );
-      const bValue = String(
-        sortColumn === "description"
-          ? getDescription(b)
-          : (b[sortColumn] ?? ""),
-      );
-
-      const result = aValue.localeCompare(bValue, language, {
-        sensitivity: "base",
-      });
-
-      return sortAscending ? result : -result;
-    });
-
+    filtered.sort((a, b) => a.name.localeCompare(b.name, language, { sensitivity: "base" }));
     tableBody.replaceChildren();
-
     for (const resource of filtered) {
-      const row = document.createElement("tr");
-      row.className = "border-t border-slate-500/20";
-
-      const nameCell = document.createElement("td");
-      nameCell.className = "px-5 py-4";
-
-      const nameLink = document.createElement("a");
-      nameLink.href = resource.url;
-      nameLink.target = "_blank";
-      nameLink.rel = "noopener noreferrer";
-      nameLink.className =
-        "btn-secondary inline-flex items-center gap-2 px-3 py-2 text-xs font-semibold";
-      nameLink.textContent = resource.name;
-      nameCell.append(nameLink);
-
-      const categoryCell = document.createElement("td");
-      categoryCell.className = "px-5 py-4";
-      categoryCell.textContent = resource.category;
-
-      const descriptionCell = document.createElement("td");
-      descriptionCell.className = "px-5 py-4 text-slate-400";
-      descriptionCell.textContent = getDescription(resource);
-
-      row.append(nameCell, categoryCell, descriptionCell);
-      tableBody.append(row);
+      let url;
+      try { url = new URL(resource.url); if (url.protocol !== "https:") continue; } catch { continue; }
+      const card = document.createElement("a");
+      card.href = url.href;
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.className = "game-card cursor-pointer w-full flex items-center gap-4 p-5";
+      const thumbnail = document.createElement("div");
+      thumbnail.className = "flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-400/30 text-cyan-500";
+      thumbnail.innerHTML = '<i data-lucide="globe" class="h-10 w-10" aria-hidden="true"></i>';
+      if (resource.coverUrl) {
+        const img = document.createElement("img");
+        img.src = resource.coverUrl;
+        img.alt = "";
+        img.className = "h-full w-full object-contain";
+        img.addEventListener("load", () => thumbnail.replaceChildren(img), { once: true });
+      }
+      const content = document.createElement("div");
+      content.className = "flex-1 min-w-0 flex flex-col gap-2";
+      const name = document.createElement("h2");
+      name.className = "table-name text-lg font-bold break-words";
+      name.textContent = resource.name;
+      const category = document.createElement("span");
+      category.className = "count-chip self-start";
+      category.textContent = resource.category;
+      const description = document.createElement("p");
+      description.className = "table-muted text-sm break-words";
+      description.textContent = getDescription(resource);
+      content.append(name, category, description);
+      card.append(thumbnail, content);
+      tableBody.append(card);
     }
+    window.lucide?.createIcons();
 
     if (countElement) {
       countElement.textContent = `${filtered.length} ${t("retro_resources.count_label")}`;
@@ -171,7 +108,14 @@ export async function initRetroResources() {
         }),
     ]);
 
-    resources = loadedResources;
+    resources = await Promise.all(loadedResources.map(async resource => {
+      if (!resource.image_path) return resource;
+      try {
+        const { data, error } = await supabase.storage.from("website-covers").createSignedUrl(resource.image_path, 3600);
+        if (error) throw error;
+        return { ...resource, coverUrl: data.signedUrl };
+      } catch (error) { console.warn("Website cover unavailable:", error); return resource; }
+    }));
     descriptions =
       loadedDescriptions && typeof loadedDescriptions === "object"
         ? loadedDescriptions

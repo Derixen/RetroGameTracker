@@ -1,3 +1,4 @@
+import { supabase } from "../supabase.js";
 import {
   getAdminRetroResources,
   addRetroResource,
@@ -29,6 +30,32 @@ export async function initAdminRetroResources() {
 
   let resources = [];
   let editingId = null;
+  let oldPath = null, oldUrl = null, previewUrl = null, removeCover = false, saving = false;
+  const bucket = supabase.storage.from("website-covers");
+  const image = $("admin-resource-image"), preview = $("admin-resource-preview"), remove = $("admin-resource-remove-image");
+  const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+  function clearPreview() { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  function showPreview(url) {
+    preview.hidden = !url;
+    if (url) preview.src = url; else preview.removeAttribute("src");
+    remove.hidden = !url && (!oldPath || removeCover);
+  }
+  function validate(file) {
+    if (!Object.hasOwn(extensions, file.type) || file.size > 5 * 1024 * 1024) throw new Error(t("admin_retro_resources.invalid_cover"));
+  }
+  async function cleanup(path) {
+    if (!path) return;
+    try { const { error } = await bucket.remove([path]); if (error) throw error; } catch (error) { console.warn("Cover cleanup failed:", error); }
+  }
+  image.addEventListener("change", () => {
+    clearPreview(); formError.hidden = true;
+    const file = image.files[0];
+    if (file) { try { validate(file); previewUrl = URL.createObjectURL(file); removeCover = false; } catch (error) { image.value = ""; showError(formError, error.message); } }
+    showPreview(previewUrl || (removeCover ? null : oldUrl));
+  });
+  remove.addEventListener("click", () => { clearPreview(); image.value = ""; removeCover = true; showPreview(null); });
+  dialog.addEventListener("close", clearPreview);
+  dialog.addEventListener("cancel", event => { if (saving) event.preventDefault(); });
 
   const fields = {
     name: $("admin-resource-name"),
@@ -119,6 +146,7 @@ export async function initAdminRetroResources() {
 
         try {
           await deleteRetroResource(resource.id);
+          await cleanup(resource.image_path);
           await loadResources();
         } catch (error) {
           showError(
@@ -161,7 +189,7 @@ export async function initAdminRetroResources() {
     }
   }
 
-  function openDialog(resource = null) {
+  async function openDialog(resource = null) {
     editingId = resource?.id ?? null;
 
     form.reset();
@@ -178,7 +206,17 @@ export async function initAdminRetroResources() {
     fields.sort_order.value = resource?.sort_order ?? 0;
     fields.is_visible.checked = resource?.is_visible ?? true;
 
+    clearPreview(); oldPath = resource?.image_path ?? null; oldUrl = null; removeCover = false;
+    showPreview(null);
     dialog.showModal();
+    if (oldPath) {
+      const path = oldPath;
+      try {
+        const { data, error } = await bucket.createSignedUrl(path, 3600);
+        if (error) throw error;
+        if (dialog.open && oldPath === path && !removeCover && !image.files.length) { oldUrl = data.signedUrl; showPreview(oldUrl); }
+      } catch (error) { console.warn("Cover preview unavailable:", error); }
+    }
   }
 
   addButton.addEventListener("click", () => openDialog());
@@ -189,6 +227,11 @@ export async function initAdminRetroResources() {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (saving) return;
+    saving = true;
+    cancelButton.disabled = image.disabled = remove.disabled = true;
+    let uploadedPath = null;
+    let saved = false;
 
     formError.hidden = true;
     saveButton.disabled = true;
@@ -209,20 +252,35 @@ export async function initAdminRetroResources() {
         throw new Error(t("admin_retro_resources.invalid_url"));
       }
 
+      resource.image_path = removeCover ? null : oldPath;
+      const file = image.files[0];
+      if (file) {
+        validate(file);
+        const path = `${crypto.randomUUID()}.${extensions[file.type]}`;
+        const { error } = await bucket.upload(path, file, { contentType: file.type, upsert: false });
+        if (error) throw error;
+        uploadedPath = path;
+        resource.image_path = path;
+      }
       if (editingId === null) {
         await addRetroResource(resource);
       } else {
         await updateRetroResource(editingId, resource);
       }
 
+      saved = true;
+      if (oldPath && oldPath !== resource.image_path) await cleanup(oldPath);
       dialog.close();
       await loadResources();
     } catch (error) {
+      if (uploadedPath && !saved) await cleanup(uploadedPath);
       showError(
         formError,
         error.message || t("admin_retro_resources.error_saving"),
       );
     } finally {
+      saving = false;
+      cancelButton.disabled = image.disabled = remove.disabled = false;
       saveButton.disabled = false;
     }
   });

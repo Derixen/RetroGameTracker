@@ -8,7 +8,7 @@ import { supabase } from "../supabase.js";
 export async function getRetroResources() {
   const { data, error } = await supabase
     .from("retro_resources")
-    .select("id, name, url, category, description, sort_order")
+    .select("id, name, url, category, description, sort_order, image_path")
     .eq("is_visible", true)
     .order("sort_order", { ascending: true })
     .order("name", { ascending: true });
@@ -76,10 +76,12 @@ export async function updateRetroResource(id, changes) {
  * Only administrators are allowed by RLS.
  */
 export async function deleteRetroResource(id) {
-  const { error } = await supabase
+  const { data, error } = await supabase
     .from("retro_resources")
     .delete()
-    .eq("id", id);
+    .eq("id", id)
+    .select("id");
 
   if (error) throw error;
+  if (data?.length !== 1) throw new Error("Website was not deleted. Check your permissions.");
 }

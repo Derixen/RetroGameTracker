@@ -5805,6 +5805,22 @@ html {
   }
 }
 
+/* Website dialog file upload button */
+
+:root[data-theme="light"]
+  .theme-game-dialog
+  input[type="file"]::file-selector-button {
+  background-color: rgba(6, 182, 212, 0.1);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  color: #0e7490;
+}
+
+:root[data-theme="light"]
+  .theme-game-dialog
+  input[type="file"]::file-selector-button:hover {
+  background-color: rgba(6, 182, 212, 0.2);
+}
+
 .file\:mr-3::file-selector-button {
   margin-right: 0.75rem;
 }
