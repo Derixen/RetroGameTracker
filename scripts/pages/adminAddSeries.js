@@ -5,6 +5,7 @@ import { t } from "../i18n.js";
 export async function initAdminAddSeries(params = new URLSearchParams()) {
   const form = document.getElementById("add-series-form");
   const saveButton = document.getElementById("save-series");
+  const deleteButton = document.getElementById("delete-series");
   const errorMessage = document.getElementById("series-error");
 
   const seriesId = params.get("id");
@@ -17,10 +18,159 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
 
   let gameCount = 0;
   let isSaving = false;
+  const imageInput = document.getElementById("series-image");
+  const imagePreview = document.getElementById("series-image-preview");
+  const imagePlaceholder = document.getElementById("series-image-placeholder");
+  const imageRemove = document.getElementById("series-image-remove");
+  const bucket = supabase.storage.from("series-icons");
+  const extensions = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  };
+  let oldImagePath = null;
+  let oldImageUrl = null;
+  let previewUrl = null;
+  let removeImage = false;
 
+  function validateImage(file) {
+    if (!Object.hasOwn(extensions, file.type)) {
+      throw new Error("Please select a JPG, PNG or WebP image.");
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      throw new Error("The image must be smaller than 5 MB.");
+    }
+  }
+
+  function clearPreviewUrl() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
+
+  function showImage(url) {
+    imagePreview.hidden = !url;
+    imagePlaceholder.hidden = Boolean(url);
+    imageRemove.hidden = !url && (!oldImagePath || removeImage);
+    if (url) imagePreview.src = url;
+    else imagePreview.removeAttribute("src");
+  }
+
+  imageInput.addEventListener("change", () => {
+    clearPreviewUrl();
+    const file = imageInput.files[0];
+    errorMessage.hidden = true;
+    if (file) {
+      try {
+        validateImage(file);
+        previewUrl = URL.createObjectURL(file);
+        removeImage = false;
+      } catch (error) {
+        imageInput.value = "";
+        errorMessage.textContent = error.message;
+        errorMessage.hidden = false;
+      }
+    }
+    showImage(previewUrl || (removeImage ? null : oldImageUrl));
+  });
+
+  imageRemove.addEventListener("click", () => {
+    removeImage = true;
+    imageInput.value = "";
+    clearPreviewUrl();
+    showImage(null);
+  });
+
+  async function deleteImage(path) {
+    if (!path) return;
+    const { error } = await bucket.remove([path]);
+    if (error) throw error;
+  }
+  async function deleteSeries() {
+    if (!isEditing || isSaving) return;
+
+    isSaving = true;
+    deleteButton.disabled = true;
+    saveButton.disabled = true;
+    imageInput.disabled = true;
+    imageRemove.disabled = true;
+
+    try {
+      const { count, error: countError } = await supabase
+        .from("games")
+        .select("id", { count: "exact", head: true })
+        .eq("series_id", seriesId);
+
+      if (countError) throw countError;
+
+      const name = document.getElementById("series-name").value.trim();
+
+      if (count > 0) {
+        await confirmDialog({
+          title: t("admin_series.cannot_delete_title"),
+          message: t("admin_series.cannot_delete_message", {
+            name,
+            count,
+          }),
+          alertOnly: true,
+        });
+
+        return;
+      }
+
+      const confirmed = await confirmDialog({
+        title: t("admin_series.delete_title"),
+        message: t("admin_series.delete_message", { name }),
+        confirmText: t("admin_series.delete_confirm"),
+      });
+
+      if (!confirmed) return;
+
+      deleteButton.textContent = t("common.deleting");
+
+      const { data, error } = await supabase
+        .from("series")
+        .delete()
+        .eq("id", seriesId)
+        .select("id, image_path");
+
+      if (error) throw error;
+
+      if (data?.length !== 1) {
+        throw new Error("Series was not deleted. Check your permissions.");
+      }
+
+      try {
+        await deleteImage(data[0].image_path);
+      } catch (cleanupError) {
+        console.warn("Series icon cleanup failed:", cleanupError);
+      }
+
+      clearPreviewUrl();
+
+      window.location.hash = "#/series";
+    } catch (error) {
+      console.error("Failed to delete series:", error);
+
+      await confirmDialog({
+        title: t("admin_series.delete_failed_title"),
+        message: error.message,
+        alertOnly: true,
+      });
+    } finally {
+      isSaving = false;
+      deleteButton.disabled = false;
+      saveButton.disabled = false;
+      imageInput.disabled = false;
+      imageRemove.disabled = false;
+      deleteButton.textContent = t("admin_series.delete_confirm");
+    }
+  }
   function updateHeading() {
     if (isEditing) {
+      heading.dataset.i18n = "admin_add_series.edit_title";
       heading.textContent = t("admin_add_series.edit_title");
+
+      saveButton.dataset.i18n = "admin_add_series.update_series";
       saveButton.textContent = t("admin_add_series.update_series");
     }
   }
@@ -85,6 +235,17 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
       document.getElementById("series-description").value =
         series.description ?? "";
 
+      oldImagePath = series.image_path ?? null;
+      if (oldImagePath) {
+        const { data, error: imageError } = await bucket.createSignedUrl(
+          oldImagePath,
+          3600,
+        );
+        if (imageError) console.warn("Series icon preview failed:", imageError);
+        else oldImageUrl = data.signedUrl;
+        showImage(oldImageUrl);
+      }
+
       const { data: games, error: gamesError } = await supabase
         .from("games")
         .select("id, title, release_year, cover_url")
@@ -96,6 +257,10 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
       gameCount = games.length;
       updateGameCount();
 
+      deleteButton.hidden = false;
+      deleteButton.textContent = t("admin_series.delete_confirm");
+      deleteButton.addEventListener("click", deleteSeries);
+
       gamesList.replaceChildren();
 
       if (games.length === 0) {
@@ -104,9 +269,7 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
 
       for (const game of games) {
         const row = document.createElement("div");
-        row.className =
-          "flex items-center gap-4 rounded-lg border border-slate-700/50 bg-slate-900 p-3";
-
+        row.className = "game-card static-card flex items-center gap-4 p-3";
         if (game.cover_url) {
           const cover = document.createElement("img");
           cover.src = game.cover_url;
@@ -119,11 +282,11 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         details.className = "min-w-0 flex-1";
 
         const title = document.createElement("p");
-        title.className = "truncate font-semibold text-white";
+        title.className = "truncate font-semibold";
         title.textContent = game.title;
 
         const year = document.createElement("p");
-        year.className = "text-xs text-slate-400";
+        year.className = "table-muted text-xs";
         year.textContent = game.release_year ?? "";
 
         details.append(title, year);
@@ -133,9 +296,7 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         removeButton.type = "button";
         removeButton.dataset.seriesRemove = "true";
         removeButton.textContent = t("admin_add_series.remove");
-        removeButton.className =
-          "rounded-lg border border-red-500/30 px-3 py-2 text-sm " +
-          "text-red-400 transition hover:bg-red-500/10";
+        removeButton.className = "btn-table-delete";
 
         removeButton.addEventListener("click", async () => {
           const confirmed = await confirmDialog({
@@ -240,9 +401,7 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         const button = document.createElement("button");
         button.type = "button";
         button.className =
-          "flex w-full items-center justify-between rounded-lg " +
-          "border border-slate-700 bg-slate-900 px-4 py-3 text-left " +
-          "text-sm text-white hover:border-pink-500";
+          "game-card flex w-full cursor-pointer items-center justify-between p-3 text-left text-sm";
 
         button.textContent = `${game.title} (${game.release_year ?? t("admin_add_series.unknown_year")})`;
 
@@ -278,10 +437,14 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isSaving) return;
 
     errorMessage.hidden = true;
     saveButton.disabled = true;
     isSaving = true;
+    imageInput.disabled = true;
+    imageRemove.disabled = true;
+    deleteButton.disabled = true;
     saveButton.textContent = t("admin_add_series.saving");
 
     const name = document.getElementById("series-name").value.trim();
@@ -289,6 +452,8 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
       .getElementById("series-description")
       .value.trim();
 
+    let uploadedPath = null;
+    let saved = false;
     try {
       if (!name) {
         throw new Error(t("admin_add_series.name_required"));
@@ -298,6 +463,26 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         name,
         description: description || null,
       };
+
+      const file = imageInput.files[0];
+      seriesData.image_path = removeImage ? null : oldImagePath;
+      if (file) {
+        validateImage(file);
+        const {
+          data: { user },
+          error: authError,
+        } = await supabase.auth.getUser();
+        if (authError || !user)
+          throw new Error("You must be signed in to upload an icon.");
+        const path = `${user.id}/${crypto.randomUUID()}.${extensions[file.type]}`;
+        const { error: uploadError } = await bucket.upload(path, file, {
+          contentType: file.type,
+          upsert: false,
+        });
+        if (uploadError) throw uploadError;
+        uploadedPath = path;
+        seriesData.image_path = path;
+      }
 
       let result;
 
@@ -317,16 +502,35 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
       }
 
       if (result.error) throw result.error;
+      saved = true;
+      if (oldImagePath && oldImagePath !== seriesData.image_path) {
+        try {
+          await deleteImage(oldImagePath);
+        } catch (cleanupError) {
+          console.warn("Old series icon cleanup failed:", cleanupError);
+        }
+      }
+      clearPreviewUrl();
 
       window.location.hash = isEditing
-        ? "#/admin/series"
+        ? "#/series"
         : `#/admin/edit-series?id=${result.data.id}`;
     } catch (error) {
+      if (uploadedPath && !saved) {
+        try {
+          await deleteImage(uploadedPath);
+        } catch (cleanupError) {
+          console.warn("New series icon cleanup failed:", cleanupError);
+        }
+      }
       console.error("Failed to save series:", error);
       errorMessage.textContent = error.message;
       errorMessage.hidden = false;
     } finally {
       isSaving = false;
+      imageInput.disabled = false;
+      imageRemove.disabled = false;
+      deleteButton.disabled = false;
       saveButton.disabled = false;
       refreshTranslations();
     }
@@ -343,6 +547,7 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
   if (pageContent) {
     const observer = new MutationObserver(() => {
       if (!form.isConnected) {
+        clearPreviewUrl();
         controller.abort();
         observer.disconnect();
       }

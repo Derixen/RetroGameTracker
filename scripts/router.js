@@ -2,8 +2,6 @@ import { initGames } from "./pages/games.js";
 import { initHome } from "./pages/home.js";
 import { initPlatforms } from "./pages/platforms.js";
 import { initSeries } from "./pages/series.js";
-import { initDevelopers } from "./pages/developers.js";
-import { initGenres } from "./pages/genres.js";
 import { initStatistics } from "./pages/statistics.js";
 import { initLogin } from "./pages/login.js";
 import { initAdminGames } from "./pages/adminGames.js";
@@ -43,8 +41,6 @@ const routes = {
   platforms: "platforms",
   platform: "platform-details",
   series: "series",
-  developers: "developers",
-  genres: "genres",
   statistics: "statistics",
   profile: "profile",
   login: "login",
@@ -93,20 +89,6 @@ const pageHeadings = {
     subtitle: "Explore the franchises in my retro game collection",
     countId: "series-count",
     countLabel: "SERIES",
-  },
-  developers: {
-    eyebrow: "THE DEVELOPERS",
-    title: "Developers",
-    subtitle: "Explore the studios behind my retro game collection.",
-    countId: "developer-count",
-    countLabel: "DEVELOPERS",
-  },
-  genres: {
-    eyebrow: "THE GENRES",
-    title: "Genres",
-    subtitle: "Explore the genres in my retro game collection.",
-    countId: "genre-count",
-    countLabel: "GENRES",
   },
   statistics: {
     eyebrow: "PROGRESS OVERVIEW",
@@ -422,14 +404,6 @@ export async function navigate() {
 
     if (route === "series") {
       await initSeries();
-    }
-
-    if (route === "developers") {
-      await initDevelopers();
-    }
-
-    if (route === "genres") {
-      await initGenres();
     }
 
     if (route === "statistics") {

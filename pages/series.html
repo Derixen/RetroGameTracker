@@ -1,16 +1,28 @@
-<div class="table-container">
-  <table class="app-table">
-    <thead>
-      <tr>
-        <th data-sort="text">Name</th>
-        <th data-sort="text">Description</th>
-        <th data-sort="number">Games</th>
-      </tr>
-    </thead>
-
-    <tbody id="series-grid"></tbody>
-  </table>
+<div class="mb-6 flex flex-wrap items-center gap-3">
+  <div class="relative w-72 max-w-full">
+    <i
+      data-lucide="search"
+      class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400"
+    ></i>
+    <input
+      id="series-search"
+      type="search"
+      autocomplete="off"
+      data-i18n-placeholder="series.search_series"
+      aria-label="Search series"
+      autocomplete="one-time-code"
+      placeholder="Search game series..."
+      class="theme-input w-full py-2 pl-10 pr-3 text-sm"
+    />
+  </div>
+  <a
+    href="#/admin/add-series"
+    class="btn-primary px-5 py-2 text-sm whitespace-nowrap"
+  >
+    + <span data-i18n="admin_series.add_series">Add Series</span>
+  </a>
 </div>
+<div id="series-grid" class="flex flex-col gap-4"></div>
 
 <div id="series-empty" class="empty-state" hidden>
   <div class="empty-icon">🎮</div>

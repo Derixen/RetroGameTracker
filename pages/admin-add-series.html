@@ -26,7 +26,7 @@
       id="series-name"
       type="text"
       required
-      class="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-pink-500"
+      class="theme-input w-full px-4 py-3"
     />
   </div>
 
@@ -41,29 +41,85 @@
     <textarea
       id="series-description"
       rows="4"
-      class="w-full rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-pink-500"
+      class="theme-input w-full px-4 py-3"
     ></textarea>
   </div>
 
   <p id="series-error" class="text-sm text-red-400" role="alert" hidden></p>
+  <div>
+    <label
+      for="series-image"
+      class="mb-2 block text-sm font-medium"
+      data-i18n="admin_add_series.image"
+    >
+      Series Icon
+    </label>
 
-  <div class="flex items-center gap-4">
+    <div class="flex flex-wrap items-center gap-4">
+      <!-- Image preview -->
+      <div
+        class="relative flex h-28 w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-400/30"
+      >
+        <i
+          id="series-image-placeholder"
+          data-lucide="gamepad-2"
+          class="h-10 w-10 text-cyan-500"
+        ></i>
+
+        <img
+          id="series-image-preview"
+          class="absolute inset-0 h-full w-full object-contain"
+          alt="Series icon"
+          hidden
+        />
+      </div>
+
+      <!-- Image controls -->
+      <div class="min-w-0 flex-1 space-y-3">
+        <input
+          id="series-image"
+          type="file"
+          accept="image/jpeg,image/png,image/webp"
+          class="theme-input w-full cursor-pointer px-4 py-3 text-sm file:mr-4 file:cursor-pointer file:rounded-md file:border file:border-cyan-500/30 file:bg-cyan-500/10 file:px-4 file:py-2 file:font-semibold file:text-cyan-700 dark:file:text-cyan-300 hover:file:bg-cyan-500/20"
+        />
+
+        <p class="text-xs opacity-60">JPEG, PNG, WebP — Max. 5 MB</p>
+
+        <button
+          id="series-image-remove"
+          type="button"
+          class="btn-table-delete"
+          hidden
+        >
+          Remove Icon
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="w-full border-t border-[var(--table-border)] my-4"></div>
+
+  <div class="flex flex-wrap items-center gap-4">
     <button
       id="save-series"
       type="submit"
-      class="rounded-lg bg-pink-500 px-6 py-3 font-semibold text-white transition hover:bg-pink-600"
+      class="btn-primary px-5 py-3 text-sm"
       data-i18n="admin_add_series.save_series"
     >
       Save Series
     </button>
 
     <a
-      href="#/admin/series"
-      class="text-sm text-slate-400 hover:text-white"
+      href="#/series"
+      class="btn-secondary px-5 py-3 text-sm"
       data-i18n="admin_add_series.cancel"
     >
       Cancel
     </a>
+
+    <button id="delete-series" type="button" class="btn-danger ml-auto" hidden>
+      Delete Series
+    </button>
   </div>
 </form>
 
@@ -75,14 +131,11 @@
 >
   <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
     <div>
-      <h2
-        class="text-xl font-bold text-white"
-        data-i18n="admin_add_series.games_heading"
-      >
+      <h2 class="text-xl font-bold" data-i18n="admin_add_series.games_heading">
         Games in this Series
       </h2>
       <p
-        class="mt-1 text-sm text-slate-400"
+        class="table-muted mt-1 text-sm"
         data-i18n="admin_add_series.games_description"
       >
         Manage games belonging to this franchise.
@@ -112,13 +165,13 @@
         autocomplete="one-time-code"
         placeholder="Search your collection..."
         data-i18n-placeholder="admin_add_series.search_placeholder"
-        class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 text-white outline-none focus:border-pink-500"
+        class="theme-input min-w-0 flex-1 px-4 py-3"
       />
 
       <button
         id="series-add-game"
         type="button"
-        class="rounded-lg bg-pink-500 px-5 py-3 font-semibold text-white transition hover:bg-pink-600"
+        class="btn-primary px-5 py-3 font-semibold"
       >
         + <span data-i18n="admin_add_series.add_game">Add Game</span>
       </button>
