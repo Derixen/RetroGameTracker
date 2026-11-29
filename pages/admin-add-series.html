@@ -126,7 +126,7 @@
 <!-- Games belonging to this series -->
 <section
   id="series-games-section"
-  class="game-card static-card mt-6 max-w-2xl p-6"
+  class="game-card static-card mt-6 max-w-2xl p-6 !overflow-visible"
   hidden
 >
   <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
@@ -158,20 +158,29 @@
       Add Existing Game
     </label>
 
-    <div class="flex flex-wrap gap-3">
-      <input
-        id="series-game-search"
-        type="search"
-        autocomplete="one-time-code"
-        placeholder="Search your collection..."
-        data-i18n-placeholder="admin_add_series.search_placeholder"
-        class="theme-input min-w-0 flex-1 px-4 py-3"
-      />
+    <div class="flex items-start gap-3">
+      <div class="relative min-w-0 flex-1">
+        <input
+          id="series-game-search"
+          type="search"
+          autocomplete="one-time-code"
+          placeholder="Search your collection..."
+          data-i18n-placeholder="admin_add_series.search_placeholder"
+          class="theme-input w-full px-4 py-3"
+        />
+
+        <div
+          id="series-game-results"
+          class="game-card static-card absolute left-0 right-0 top-full z-50 mt-2 max-h-64 overflow-y-auto p-2"
+          hidden
+        ></div>
+      </div>
 
       <button
         id="series-add-game"
         type="button"
-        class="btn-primary px-5 py-3 font-semibold"
+        class="btn-primary shrink-0 px-5 py-3 font-semibold"
+        disabled
       >
         + <span data-i18n="admin_add_series.add_game">Add Game</span>
       </button>

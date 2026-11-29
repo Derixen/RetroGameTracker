@@ -269,7 +269,14 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
 
       for (const game of games) {
         const row = document.createElement("div");
-        row.className = "game-card static-card flex items-center gap-4 p-3";
+        row.className = "game-card cursor-pointer flex items-center gap-4 p-3";
+        row.addEventListener("click", (event) => {
+          if (event.target.closest("button")) return;
+
+          sessionStorage.setItem("gameDetailsReturnUrl", window.location.hash);
+
+          window.location.hash = `#/game?id=${encodeURIComponent(game.id)}`;
+        });
         if (game.cover_url) {
           const cover = document.createElement("img");
           cover.src = game.cover_url;
@@ -360,28 +367,16 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
     const searchResults = document.getElementById("series-game-results");
     const addButton = document.getElementById("series-add-game");
 
-    addButton.addEventListener("click", async () => {
-      const query = searchInput.value.trim();
+    let availableGames = [];
+    let selectedGame = null;
 
-      if (query.length < 2) {
-        await confirmDialog({
-          title: t("admin_add_series.search_required_title"),
-          message: t("admin_add_series.search_required_message"),
-          alertOnly: true,
-        });
-        return;
-      }
-
-      searchResults.replaceChildren();
-      searchResults.hidden = false;
-
-      const { data: games, error } = await supabase
+    async function loadAvailableGames() {
+      const { data, error } = await supabase
         .from("games")
-        .select("id, title, release_year, series_id")
-        .ilike("title", `%${query}%`)
+        .select("id, title, release_year, platforms(name)")
         .is("series_id", null)
         .order("title")
-        .limit(20);
+        .order("id");
 
       if (error) {
         await confirmDialog({
@@ -392,45 +387,113 @@ export async function initAdminAddSeries(params = new URLSearchParams()) {
         return;
       }
 
-      if (!games.length) {
-        searchResults.textContent = t("admin_add_series.no_search_results");
+      availableGames = data ?? [];
+    }
+
+    function getGameLabel(game) {
+      return [game.title, game.platforms?.name, game.release_year]
+        .filter(Boolean)
+        .join(" — ");
+    }
+
+    function renderDropdown() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const filtered = availableGames.filter((game) =>
+        getGameLabel(game).toLowerCase().includes(query),
+      );
+
+      searchResults.replaceChildren();
+      searchResults.hidden = false;
+
+      if (!filtered.length) {
+        const message = document.createElement("p");
+        message.className = "table-muted p-3 text-sm";
+        message.textContent = t("admin_add_series.no_search_results");
+        searchResults.append(message);
         return;
       }
 
-      for (const game of games) {
+      for (const game of filtered) {
         const button = document.createElement("button");
+
         button.type = "button";
         button.className =
-          "game-card flex w-full cursor-pointer items-center justify-between p-3 text-left text-sm";
+          "block w-full cursor-pointer rounded-md px-3 py-2 text-left text-sm transition hover:bg-cyan-500/10";
 
-        button.textContent = `${game.title} (${game.release_year ?? t("admin_add_series.unknown_year")})`;
+        button.textContent = getGameLabel(game);
 
-        button.addEventListener("click", async () => {
-          button.disabled = true;
-
-          const { data, error } = await supabase
-            .from("games")
-            .update({ series_id: Number(seriesId) })
-            .eq("id", game.id)
-            .is("series_id", null)
-            .select("id");
-
-          if (error || !data?.length) {
-            button.disabled = false;
-
-            await confirmDialog({
-              title: t("admin_add_series.add_failed_title"),
-              message:
-                error?.message ?? t("admin_add_series.check_permissions"),
-              alertOnly: true,
-            });
-            return;
-          }
-
-          window.dispatchEvent(new HashChangeEvent("hashchange"));
+        button.addEventListener("click", () => {
+          selectedGame = game;
+          searchInput.value = getGameLabel(game);
+          searchResults.hidden = true;
+          addButton.disabled = false;
         });
 
         searchResults.append(button);
+      }
+    }
+
+    searchInput.addEventListener("focus", async () => {
+      await loadAvailableGames();
+
+      if (document.activeElement === searchInput) {
+        renderDropdown();
+      }
+    });
+
+    searchInput.addEventListener("input", () => {
+      selectedGame = null;
+      addButton.disabled = true;
+      renderDropdown();
+    });
+
+    searchInput.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        searchResults.hidden = true;
+      }
+    });
+
+    searchInput.parentElement.addEventListener("focusout", (event) => {
+      if (!searchInput.parentElement.contains(event.relatedTarget)) {
+        searchResults.hidden = true;
+      }
+    });
+
+    addButton.addEventListener("click", async () => {
+      if (!selectedGame || isSaving) return;
+
+      addButton.disabled = true;
+      searchInput.disabled = true;
+
+      try {
+        const { data, error } = await supabase
+          .from("games")
+          .update({ series_id: Number(seriesId) })
+          .eq("id", selectedGame.id)
+          .is("series_id", null)
+          .select("id");
+
+        if (error || !data?.length) {
+          throw new Error(
+            error?.message ?? t("admin_add_series.check_permissions"),
+          );
+        }
+
+        selectedGame = null;
+        searchInput.value = "";
+        searchResults.hidden = true;
+
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+      } catch (error) {
+        await confirmDialog({
+          title: t("admin_add_series.add_failed_title"),
+          message: error.message,
+          alertOnly: true,
+        });
+      } finally {
+        searchInput.disabled = false;
+        addButton.disabled = !selectedGame;
       }
     });
   }
