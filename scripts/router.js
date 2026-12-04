@@ -22,8 +22,8 @@ import { initContact } from "./pages/contact.js";
 import { syncThemeControls } from "./theme.js";
 import { initPlatformDetails } from "./pages/platformDetails.js";
 import { initChangelog } from "./pages/changelog.js";
-import { initRetroResources } from "./pages/retroResources.js";
-import { initAdminRetroResources } from "./pages/adminRetroResources.js";
+import { initWebsites } from "./pages/websites.js";
+import { initAdminWebsites } from "./pages/adminWebsites.js";
 
 const routes = {
   welcome: "welcome",
@@ -32,7 +32,7 @@ const routes = {
   privacy: "privacy",
   terms: "terms",
   changelog: "changelog",
-  resources: "retroResources",
+  resources: "websites",
   "report-bug": "report-bug",
   attributions: "attributions",
   home: "home",
@@ -47,7 +47,7 @@ const routes = {
   "reset-password": "reset-password",
   "forgot-password": "forgot-password",
   admin: "admin-dashboard",
-  adminRetroResources: "adminRetroResources",
+  "admin/websites": "admin-websites",
   "admin/users": "admin-users",
   "admin/games": "admin-games",
   "admin/add-game": "admin-add-game",
@@ -409,8 +409,8 @@ export async function navigate() {
     if (route === "statistics") {
       await initStatistics();
     }
-    if (page === "adminRetroResources") {
-      await initAdminRetroResources();
+    if (page === "admin/websites") {
+      await initAdminWebsites();
     }
 
     if (route === "login") {
@@ -460,7 +460,7 @@ export async function navigate() {
       await initProfile();
     }
     if (page === "resources") {
-      await initRetroResources();
+      await initWebsites();
     }
 
     if (route === "reset-password") {

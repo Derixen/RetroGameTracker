@@ -4,12 +4,12 @@ import {
   addRetroResource,
   updateRetroResource,
   deleteRetroResource,
-} from "../api/retroResources.js";
+} from "../api/websites.js";
 
 import { confirmDialog } from "../components/confirmDialog.js";
 import { t } from "../i18n.js";
 
-export async function initAdminRetroResources() {
+export async function initAdminWebsites() {
   const $ = (id) => document.getElementById(id);
 
   const search = $("admin-resources-search");
@@ -30,32 +30,69 @@ export async function initAdminRetroResources() {
 
   let resources = [];
   let editingId = null;
-  let oldPath = null, oldUrl = null, previewUrl = null, removeCover = false, saving = false;
+  let oldPath = null,
+    oldUrl = null,
+    previewUrl = null,
+    removeCover = false,
+    saving = false;
   const bucket = supabase.storage.from("website-covers");
-  const image = $("admin-resource-image"), preview = $("admin-resource-preview"), remove = $("admin-resource-remove-image");
-  const extensions = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
-  function clearPreview() { if (previewUrl) URL.revokeObjectURL(previewUrl); previewUrl = null; }
+  const image = $("admin-resource-image"),
+    preview = $("admin-resource-preview"),
+    remove = $("admin-resource-remove-image");
+  const extensions = {
+    "image/jpeg": "jpg",
+    "image/png": "png",
+    "image/webp": "webp",
+  };
+  function clearPreview() {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    previewUrl = null;
+  }
   function showPreview(url) {
     preview.hidden = !url;
-    if (url) preview.src = url; else preview.removeAttribute("src");
+    if (url) preview.src = url;
+    else preview.removeAttribute("src");
     remove.hidden = !url && (!oldPath || removeCover);
   }
   function validate(file) {
-    if (!Object.hasOwn(extensions, file.type) || file.size > 5 * 1024 * 1024) throw new Error(t("admin_retro_resources.invalid_cover"));
+    if (!Object.hasOwn(extensions, file.type) || file.size > 5 * 1024 * 1024)
+      throw new Error(t("admin_retro_resources.invalid_cover"));
   }
   async function cleanup(path) {
     if (!path) return;
-    try { const { error } = await bucket.remove([path]); if (error) throw error; } catch (error) { console.warn("Cover cleanup failed:", error); }
+    try {
+      const { error } = await bucket.remove([path]);
+      if (error) throw error;
+    } catch (error) {
+      console.warn("Cover cleanup failed:", error);
+    }
   }
   image.addEventListener("change", () => {
-    clearPreview(); formError.hidden = true;
+    clearPreview();
+    formError.hidden = true;
     const file = image.files[0];
-    if (file) { try { validate(file); previewUrl = URL.createObjectURL(file); removeCover = false; } catch (error) { image.value = ""; showError(formError, error.message); } }
+    if (file) {
+      try {
+        validate(file);
+        previewUrl = URL.createObjectURL(file);
+        removeCover = false;
+      } catch (error) {
+        image.value = "";
+        showError(formError, error.message);
+      }
+    }
     showPreview(previewUrl || (removeCover ? null : oldUrl));
   });
-  remove.addEventListener("click", () => { clearPreview(); image.value = ""; removeCover = true; showPreview(null); });
+  remove.addEventListener("click", () => {
+    clearPreview();
+    image.value = "";
+    removeCover = true;
+    showPreview(null);
+  });
   dialog.addEventListener("close", clearPreview);
-  dialog.addEventListener("cancel", event => { if (saving) event.preventDefault(); });
+  dialog.addEventListener("cancel", (event) => {
+    if (saving) event.preventDefault();
+  });
 
   const fields = {
     name: $("admin-resource-name"),
@@ -206,7 +243,10 @@ export async function initAdminRetroResources() {
     fields.sort_order.value = resource?.sort_order ?? 0;
     fields.is_visible.checked = resource?.is_visible ?? true;
 
-    clearPreview(); oldPath = resource?.image_path ?? null; oldUrl = null; removeCover = false;
+    clearPreview();
+    oldPath = resource?.image_path ?? null;
+    oldUrl = null;
+    removeCover = false;
     showPreview(null);
     dialog.showModal();
     if (oldPath) {
@@ -214,8 +254,18 @@ export async function initAdminRetroResources() {
       try {
         const { data, error } = await bucket.createSignedUrl(path, 3600);
         if (error) throw error;
-        if (dialog.open && oldPath === path && !removeCover && !image.files.length) { oldUrl = data.signedUrl; showPreview(oldUrl); }
-      } catch (error) { console.warn("Cover preview unavailable:", error); }
+        if (
+          dialog.open &&
+          oldPath === path &&
+          !removeCover &&
+          !image.files.length
+        ) {
+          oldUrl = data.signedUrl;
+          showPreview(oldUrl);
+        }
+      } catch (error) {
+        console.warn("Cover preview unavailable:", error);
+      }
     }
   }
 
@@ -257,7 +307,10 @@ export async function initAdminRetroResources() {
       if (file) {
         validate(file);
         const path = `${crypto.randomUUID()}.${extensions[file.type]}`;
-        const { error } = await bucket.upload(path, file, { contentType: file.type, upsert: false });
+        const { error } = await bucket.upload(path, file, {
+          contentType: file.type,
+          upsert: false,
+        });
         if (error) throw error;
         uploadedPath = path;
         resource.image_path = path;

@@ -32,7 +32,17 @@
       "completed": "Completed",
       "in_progress": "In Progress",
       "not_played": "Not Played",
-      "favorites": "Favorites"
+      "favorites": "Favorites",
+      "all_platforms": "Összes platform",
+      "all_genres": "Összes műfaj",
+      "all_developers": "Összes fejlesztő",
+      "all_series": "Összes játéksorozat"
+    },
+    "facets": {
+      "platform": "All Platforms",
+      "genre": "All Genres",
+      "developer": "All Developers",
+      "series": "All Series"
     },
     "sort": {
       "title_asc": "Title A–Z",
@@ -169,7 +179,11 @@
     "unknown_year": "Unknown year",
     "add_failed_title": "Unable to Add Game",
     "saving": "Saving...",
-    "name_required": "Series name is required."
+    "name_required": "Series name is required.",
+    "image": "Sorozat ikonja",
+    "remove_icon": "Ikon eltávolítása",
+    "image_help": "JPEG, PNG, WebP — Max. 5 MB",
+    "edit_subtitle": "A játéksorozat adatainak módosítása."
   },
 
   "admin_dashboard": {
@@ -1057,7 +1071,8 @@
     "count_label": "SERIES",
     "table_name": "Name",
     "table_description": "Description",
-    "table_games": "Games"
+    "table_games": "Games",
+    "search_series": "Search games series"
   },
 
   "statistics": {

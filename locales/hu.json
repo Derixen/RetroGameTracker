@@ -34,6 +34,12 @@
       "not_played": "Még nem játszott",
       "favorites": "Kedvencek"
     },
+    "facets": {
+      "platform": "Összes platform",
+      "genre": "Összes műfaj",
+      "developer": "Összes fejlesztő",
+      "series": "Összes játéksorozat"
+    },
     "sort": {
       "title_asc": "Cím A–Z",
       "title_desc": "Cím Z–A",
@@ -988,7 +994,8 @@
     "no_description": "Nincs elérhető leírás.",
     "table_name": "Név",
     "table_description": "Leírás",
-    "table_games": "Játékok"
+    "table_games": "Játékok",
+    "search_series": "Keresés játéksorozatra"
   },
   "statistics": {
     "games": "Játékok",

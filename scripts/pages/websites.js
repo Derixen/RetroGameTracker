@@ -1,5 +1,5 @@
 import { supabase } from "../supabase.js";
-import { getRetroResources } from "../api/retroResources.js";
+import { getRetroResources } from "../api/websites.js";
 import { t } from "../i18n.js";
 
 // Resolve relative to this module, so deployment under a project subpath works.
@@ -8,7 +8,7 @@ const DESCRIPTIONS_URL = new URL(
   import.meta.url,
 );
 
-export async function initRetroResources() {
+export async function initWebsites() {
   const searchInput = document.getElementById("retro-resources-search");
   const categorySelect = document.getElementById("retro-resources-category");
   const countElement = document.getElementById("retro-resources-count");
@@ -24,7 +24,11 @@ export async function initRetroResources() {
     return (document.documentElement.lang || "en").toLowerCase().split("-")[0];
   }
   function getDescription(resource) {
-    return descriptions[String(resource.id)]?.[getCurrentLanguage()] || resource.description || "";
+    return (
+      descriptions[String(resource.id)]?.[getCurrentLanguage()] ||
+      resource.description ||
+      ""
+    );
   }
 
   function render() {
@@ -46,25 +50,37 @@ export async function initRetroResources() {
       return matchesCategory && matchesSearch;
     });
 
-    filtered.sort((a, b) => a.name.localeCompare(b.name, language, { sensitivity: "base" }));
+    filtered.sort((a, b) =>
+      a.name.localeCompare(b.name, language, { sensitivity: "base" }),
+    );
     tableBody.replaceChildren();
     for (const resource of filtered) {
       let url;
-      try { url = new URL(resource.url); if (url.protocol !== "https:") continue; } catch { continue; }
+      try {
+        url = new URL(resource.url);
+        if (url.protocol !== "https:") continue;
+      } catch {
+        continue;
+      }
       const card = document.createElement("a");
       card.href = url.href;
       card.target = "_blank";
       card.rel = "noopener noreferrer";
-      card.className = "game-card cursor-pointer w-full flex items-center gap-4 p-5";
+      card.className =
+        "game-card cursor-pointer w-full flex items-center gap-4 p-5";
       const thumbnail = document.createElement("div");
-      thumbnail.className = "flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-400/30 text-cyan-500";
-      thumbnail.innerHTML = '<i data-lucide="globe" class="h-10 w-10" aria-hidden="true"></i>';
+      thumbnail.className =
+        "flex h-24 w-24 sm:h-28 sm:w-28 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-400/30 text-cyan-500";
+      thumbnail.innerHTML =
+        '<i data-lucide="globe" class="h-10 w-10" aria-hidden="true"></i>';
       if (resource.coverUrl) {
         const img = document.createElement("img");
         img.src = resource.coverUrl;
         img.alt = "";
         img.className = "h-full w-full object-contain";
-        img.addEventListener("load", () => thumbnail.replaceChildren(img), { once: true });
+        img.addEventListener("load", () => thumbnail.replaceChildren(img), {
+          once: true,
+        });
       }
       const content = document.createElement("div");
       content.className = "flex-1 min-w-0 flex flex-col gap-2";
@@ -108,14 +124,21 @@ export async function initRetroResources() {
         }),
     ]);
 
-    resources = await Promise.all(loadedResources.map(async resource => {
-      if (!resource.image_path) return resource;
-      try {
-        const { data, error } = await supabase.storage.from("website-covers").createSignedUrl(resource.image_path, 3600);
-        if (error) throw error;
-        return { ...resource, coverUrl: data.signedUrl };
-      } catch (error) { console.warn("Website cover unavailable:", error); return resource; }
-    }));
+    resources = await Promise.all(
+      loadedResources.map(async (resource) => {
+        if (!resource.image_path) return resource;
+        try {
+          const { data, error } = await supabase.storage
+            .from("website-covers")
+            .createSignedUrl(resource.image_path, 3600);
+          if (error) throw error;
+          return { ...resource, coverUrl: data.signedUrl };
+        } catch (error) {
+          console.warn("Website cover unavailable:", error);
+          return resource;
+        }
+      }),
+    );
     descriptions =
       loadedDescriptions && typeof loadedDescriptions === "object"
         ? loadedDescriptions
