@@ -73,7 +73,7 @@
     "about": "A RetroTrackről",
     "contact": "Kapcsolat",
     "sign_in": "Bejelentkezés",
-    "retro_resources": "Weboldalak",
+    "websites": "Weboldalak",
     "manage_resources": "Weboldalak kezelése"
   },
   "footer": {
@@ -822,7 +822,7 @@
     "error_load_games": "Nem sikerült betölteni a játékokat.",
     "error_load_platform": "Nem sikerült betölteni a platform adatait."
   },
-  "retro_resources": {
+  "websites": {
     "count_label": "ERŐFORRÁS",
     "search_placeholder": "Erőforrások keresése...",
     "all_categories": "Összes kategória",
@@ -1198,7 +1198,7 @@
       "title": "Statisztikák",
       "subtitle": "Retro játékos előrehaladásod egy pillantásra"
     },
-    "retroResources": {
+    "websites": {
       "eyebrow": "RETRO ERŐFORRÁSOK",
       "title": "Retro erőforrások",
       "subtitle": "Hasznos eszközök, weboldalak és források a retrojátékok világából",
@@ -1254,7 +1254,7 @@
       "title": "Források és közreműködők",
       "subtitle": "A RetroTrack Games mögött álló technológiák, szolgáltatások és erőforrások."
     },
-    "adminRetroResources": {
+    "AdminWebsites": {
       "eyebrow": "ADMINISZTRÁCIÓ",
       "subtitle": "A retrojátékos weboldalak gyűjteményének kezelése.",
       "title": "Weboldalak kezelése"
@@ -1265,7 +1265,7 @@
     "error_description": "Nem sikerült betölteni az oldalt. Kérjük, próbáld újra.",
     "retry": "Újrapróbálkozás"
   },
-  "admin_retro_resources": {
+  "admin_websites": {
     "add_resource": "Weboldal hozzáadása",
     "back_dashboard": "Vissza az adminisztrációs vezérlőpultra",
     "cancel": "Mégse",

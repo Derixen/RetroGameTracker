@@ -63,7 +63,7 @@
     "admin_dashboard": "Admin-Dashboard",
     "user_management": "Benutzerverwaltung",
     "manage_platforms": "Plattformen verwalten",
-    "retro_resources": "Websites",
+    "websites": "Websites",
     "manage_resources": "Websites verwalten",
     "sign_in_register": "Anmelden / Registrieren",
     "logout": "Abmelden",
@@ -814,7 +814,7 @@
     "error_load_games": "Spiele konnten nicht geladen werden.",
     "error_load_platform": "Plattformdetails konnten nicht geladen werden."
   },
-  "retro_resources": {
+  "websites": {
     "search_placeholder": "Websites suchen ...",
     "all_categories": "Alle Kategorien",
     "column_name": "Website",
@@ -829,7 +829,7 @@
     "results": "{count} Websites",
     "count_label": "WEBSITES"
   },
-  "admin_retro_resources": {
+  "admin_websites": {
     "title": "Websites verwalten",
     "subtitle": "Verwalte nützliche Websites und Tools für Retro-Gaming.",
     "add_resource": "Website hinzufügen",
@@ -1223,7 +1223,7 @@
       "title": "Websites",
       "subtitle": "Nützliche Websites, Emulatoren, Tools und Communities für Retro-Gaming."
     },
-    "adminRetroResources": {
+    "AdminWebsites": {
       "eyebrow": "VERWALTUNG",
       "title": "Websites verwalten",
       "subtitle": "Verwalte das Retro-Gaming-Websiteverzeichnis."

@@ -32,7 +32,7 @@ const routes = {
   privacy: "privacy",
   terms: "terms",
   changelog: "changelog",
-  resources: "websites",
+  websites: "websites",
   "report-bug": "report-bug",
   attributions: "attributions",
   home: "home",
@@ -150,13 +150,13 @@ const pageHeadings = {
     subtitle:
       "The technologies, services, and resources behind RetroTrack Games.",
   },
-  retroResources: {
+  websites: {
     eyebrow: "THE RETRO TOOLBOX",
-    title: "Retro Resources",
+    title: "Websites",
     subtitle:
       "Useful tools, emulators, communities, and retro gaming websites.",
     countId: "retro-resources-count",
-    countLabel: "RESOURCES",
+    countLabel: "WEBSITES",
   },
 };
 
@@ -459,7 +459,7 @@ export async function navigate() {
     if (route === "profile") {
       await initProfile();
     }
-    if (page === "resources") {
+    if (page === "websites") {
       await initWebsites();
     }
 

@@ -63,7 +63,7 @@
     "admin_dashboard": "Πίνακας διαχείρισης",
     "user_management": "Διαχείριση χρηστών",
     "manage_platforms": "Διαχείριση πλατφορμών",
-    "retro_resources": "Ιστότοποι",
+    "websites": "Ιστότοποι",
     "manage_resources": "Διαχείριση ιστοτόπων",
     "sign_in_register": "Σύνδεση / Εγγραφή",
     "logout": "Αποσύνδεση",
@@ -814,7 +814,7 @@
     "error_load_games": "Αποτυχία φόρτωσης παιχνιδιών.",
     "error_load_platform": "Αποτυχία φόρτωσης στοιχείων πλατφόρμας."
   },
-  "retro_resources": {
+  "websites": {
     "search_placeholder": "Αναζήτηση ιστοτόπων...",
     "all_categories": "Όλες οι κατηγορίες",
     "column_name": "Ιστότοπος",
@@ -829,7 +829,7 @@
     "results": "{count} ιστότοποι",
     "count_label": "ΙΣΤΟΤΟΠΟΙ"
   },
-  "admin_retro_resources": {
+  "admin_websites": {
     "title": "Διαχείριση ιστοτόπων",
     "subtitle": "Διαχειριστείτε χρήσιμους ιστοτόπους και εργαλεία για ρετρό παιχνίδια.",
     "add_resource": "Προσθήκη ιστοτόπου",
@@ -1246,7 +1246,7 @@
       "title": "Ιστότοποι",
       "subtitle": "Χρήσιμοι ιστότοποι, εξομοιωτές, εργαλεία και κοινότητες για ρετρό παιχνίδια."
     },
-    "adminRetroResources": {
+    "AdminWebsites": {
       "eyebrow": "ΔΙΑΧΕΙΡΙΣΗ",
       "title": "Διαχείριση ιστοτόπων",
       "subtitle": "Διαχειριστείτε τον κατάλογο ιστοτόπων για ρετρό παιχνίδια."

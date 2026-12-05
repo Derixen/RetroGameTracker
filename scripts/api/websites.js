@@ -5,9 +5,9 @@ import { supabase } from "../supabase.js";
  * Supabase RLS ensures only authenticated users
  * can access these records.
  */
-export async function getRetroResources() {
+export async function getWebsites() {
   const { data, error } = await supabase
-    .from("retro_resources")
+    .from("websites")
     .select("id, name, url, category, description, sort_order, image_path")
     .eq("is_visible", true)
     .order("sort_order", { ascending: true })
@@ -26,9 +26,9 @@ export async function getRetroResources() {
  * Intended for the administrator management page.
  * Supabase RLS restricts hidden records to admins.
  */
-export async function getAdminRetroResources() {
+export async function getAdminWebsites() {
   const { data, error } = await supabase
-    .from("retro_resources")
+    .from("websites")
     .select("*")
     .order("sort_order", { ascending: true })
     .order("name", { ascending: true });
@@ -42,9 +42,9 @@ export async function getAdminRetroResources() {
  * Create a new resource.
  * Only administrators are allowed by RLS.
  */
-export async function addRetroResource(resource) {
+export async function addWebsite(resource) {
   const { data, error } = await supabase
-    .from("retro_resources")
+    .from("websites")
     .insert(resource)
     .select()
     .single();
@@ -58,9 +58,9 @@ export async function addRetroResource(resource) {
  * Update an existing resource.
  * Only administrators are allowed by RLS.
  */
-export async function updateRetroResource(id, changes) {
+export async function updateWebsite(id, changes) {
   const { data, error } = await supabase
-    .from("retro_resources")
+    .from("websites")
     .update(changes)
     .eq("id", id)
     .select()
@@ -75,13 +75,14 @@ export async function updateRetroResource(id, changes) {
  * Delete a resource.
  * Only administrators are allowed by RLS.
  */
-export async function deleteRetroResource(id) {
+export async function deleteWebsite(id) {
   const { data, error } = await supabase
-    .from("retro_resources")
+    .from("websites")
     .delete()
     .eq("id", id)
     .select("id");
 
   if (error) throw error;
-  if (data?.length !== 1) throw new Error("Website was not deleted. Check your permissions.");
+  if (data?.length !== 1)
+    throw new Error("Website was not deleted. Check your permissions.");
 }

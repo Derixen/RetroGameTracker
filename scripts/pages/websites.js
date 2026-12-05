@@ -1,5 +1,5 @@
 import { supabase } from "../supabase.js";
-import { getRetroResources } from "../api/websites.js";
+import { getWebsites } from "../api/websites.js";
 import { t } from "../i18n.js";
 
 // Resolve relative to this module, so deployment under a project subpath works.
@@ -100,7 +100,7 @@ export async function initWebsites() {
     window.lucide?.createIcons();
 
     if (countElement) {
-      countElement.textContent = `${filtered.length} ${t("retro_resources.count_label")}`;
+      countElement.textContent = `${filtered.length} ${t("websites.count_label")}`;
     }
 
     if (emptyElement) emptyElement.hidden = filtered.length > 0;
@@ -109,7 +109,7 @@ export async function initWebsites() {
   try {
     // Translation data is optional; a missing file never prevents the page loading.
     const [loadedResources, loadedDescriptions] = await Promise.all([
-      getRetroResources(),
+      getWebsites(),
       fetch(DESCRIPTIONS_URL)
         .then((response) => {
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -181,7 +181,7 @@ export async function initWebsites() {
 
     if (countElement) countElement.textContent = "";
     if (errorElement) {
-      errorElement.textContent = t("retro_resources.error_loading");
+      errorElement.textContent = t("websites.error_loading");
       errorElement.hidden = false;
     }
   }

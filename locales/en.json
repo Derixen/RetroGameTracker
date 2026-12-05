@@ -72,8 +72,8 @@
     "admin_dashboard": "Admin Dashboard",
     "user_management": "User Management",
     "manage_platforms": "Manage Platforms",
-    "retro_resources": "Websites",
-    "manage_resources": "Manage Websites",
+    "websites": "Websites",
+    "manage_websites": "Manage Websites",
     "sign_in_register": "Sign In / Register",
     "logout": "Logout",
     "about": "About RetroTrack",
@@ -861,7 +861,7 @@
     "error_load_games": "Failed to load games.",
     "error_load_platform": "Failed to load platform details."
   },
-  "retro_resources": {
+  "websites": {
     "search_placeholder": "Search Websites...",
     "all_categories": "All Categories",
     "column_name": "Website",
@@ -876,7 +876,7 @@
     "results": "{count} Website",
     "count_label": "WEBSITES"
   },
-  "admin_retro_resources": {
+  "admin_websites": {
     "title": "Manage Website",
     "subtitle": "Manage useful websites and tools for retro gaming.",
     "add_resource": "Add Website",
@@ -1275,12 +1275,12 @@
       "title": "Manage My Collection",
       "subtitle": "Manage your games, series, and collection details"
     },
-    "retroResources": {
+    "websites": {
       "eyebrow": "RETRO GAMING",
       "title": "Websites",
       "subtitle": "Useful websites, emulators, tools, and communities for retro gaming."
     },
-    "adminRetroResources": {
+    "AdminWebsites": {
       "eyebrow": "ADMINISTRATION",
       "title": "Manage Websites",
       "subtitle": "Manage the retro gaming Website directory."

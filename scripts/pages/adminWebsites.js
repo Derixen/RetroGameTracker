@@ -1,9 +1,9 @@
 import { supabase } from "../supabase.js";
 import {
-  getAdminRetroResources,
-  addRetroResource,
-  updateRetroResource,
-  deleteRetroResource,
+  getAdminWebsites,
+  addWebsite,
+  updateWebsite,
+  deleteWebsite,
 } from "../api/websites.js";
 
 import { confirmDialog } from "../components/confirmDialog.js";
@@ -56,7 +56,7 @@ export async function initAdminWebsites() {
   }
   function validate(file) {
     if (!Object.hasOwn(extensions, file.type) || file.size > 5 * 1024 * 1024)
-      throw new Error(t("admin_retro_resources.invalid_cover"));
+      throw new Error(t("admin_websites.invalid_cover"));
   }
   async function cleanup(path) {
     if (!path) return;
@@ -143,8 +143,8 @@ export async function initAdminWebsites() {
       visibleCell.className = "px-5 py-4";
 
       visibleCell.textContent = resource.is_visible
-        ? t("admin_retro_resources.visible_status")
-        : t("admin_retro_resources.hidden_status");
+        ? t("admin_websites.visible_status")
+        : t("admin_websites.hidden_status");
 
       const actionsCell = document.createElement("td");
       actionsCell.className = "px-5 py-4 text-right";
@@ -155,25 +155,25 @@ export async function initAdminWebsites() {
       const editButton = document.createElement("button");
       editButton.type = "button";
       editButton.className = "btn-table-edit";
-      editButton.textContent = t("admin_retro_resources.edit");
+      editButton.textContent = t("admin_websites.edit");
 
       editButton.addEventListener("click", () => openDialog(resource));
 
       const deleteButton = document.createElement("button");
       deleteButton.type = "button";
       deleteButton.className = "btn-table-delete";
-      deleteButton.textContent = t("admin_retro_resources.delete");
+      deleteButton.textContent = t("admin_websites.delete");
 
       deleteButton.addEventListener("click", async () => {
-        const message = t("admin_retro_resources.delete_message").replace(
+        const message = t("admin_websites.delete_message").replace(
           "{name}",
           resource.name,
         );
 
         const confirmed = await confirmDialog({
-          title: t("admin_retro_resources.delete_title"),
+          title: t("admin_websites.delete_title"),
           message,
-          confirmText: t("admin_retro_resources.delete"),
+          confirmText: t("admin_websites.delete"),
         });
 
         if (!confirmed) return;
@@ -182,13 +182,13 @@ export async function initAdminWebsites() {
         errorElement.hidden = true;
 
         try {
-          await deleteRetroResource(resource.id);
+          await deleteWebsite(resource.id);
           await cleanup(resource.image_path);
           await loadResources();
         } catch (error) {
           showError(
             errorElement,
-            error.message || t("admin_retro_resources.error_deleting"),
+            error.message || t("admin_websites.error_deleting"),
           );
 
           deleteButton.disabled = false;
@@ -209,7 +209,7 @@ export async function initAdminWebsites() {
     errorElement.hidden = true;
 
     try {
-      resources = await getAdminRetroResources();
+      resources = await getAdminWebsites();
       render();
     } catch (error) {
       console.error("Failed to load resources:", error);
@@ -219,7 +219,7 @@ export async function initAdminWebsites() {
 
       showError(
         errorElement,
-        error.message || t("admin_retro_resources.error_loading"),
+        error.message || t("admin_websites.error_loading"),
       );
     } finally {
       loading.hidden = true;
@@ -233,8 +233,8 @@ export async function initAdminWebsites() {
     formError.hidden = true;
 
     dialogTitle.textContent = resource
-      ? t("admin_retro_resources.edit_resource")
-      : t("admin_retro_resources.add_resource");
+      ? t("admin_websites.edit_resource")
+      : t("admin_websites.add_resource");
 
     fields.name.value = resource?.name ?? "";
     fields.url.value = resource?.url ?? "";
@@ -299,7 +299,7 @@ export async function initAdminWebsites() {
       const url = new URL(resource.url);
 
       if (url.protocol !== "https:") {
-        throw new Error(t("admin_retro_resources.invalid_url"));
+        throw new Error(t("admin_websites.invalid_url"));
       }
 
       resource.image_path = removeCover ? null : oldPath;
@@ -316,9 +316,9 @@ export async function initAdminWebsites() {
         resource.image_path = path;
       }
       if (editingId === null) {
-        await addRetroResource(resource);
+        await addWebsite(resource);
       } else {
-        await updateRetroResource(editingId, resource);
+        await updateWebsite(editingId, resource);
       }
 
       saved = true;
@@ -327,10 +327,7 @@ export async function initAdminWebsites() {
       await loadResources();
     } catch (error) {
       if (uploadedPath && !saved) await cleanup(uploadedPath);
-      showError(
-        formError,
-        error.message || t("admin_retro_resources.error_saving"),
-      );
+      showError(formError, error.message || t("admin_websites.error_saving"));
     } finally {
       saving = false;
       cancelButton.disabled = image.disabled = remove.disabled = false;
