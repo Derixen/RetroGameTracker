@@ -127,7 +127,15 @@
     "find_walkthrough": "Végigjátszás keresése",
     "walkthrough_help": "Nem kötelező. Adj meg egy YouTube-végigjátszást vagy lejátszási listát.",
     "save_game": "Játék mentése",
-    "cancel": "Mégse"
+    "cancel": "Mégse",
+    "duplicate_title": "A játék már szerepel a gyűjteményben",
+    "duplicate_message": "Ezt a játékot már hozzáadtad a gyűjteményedhez ezen a platformon.",
+    "no_game_title": "Nincs kiválasztott játék",
+    "no_game_message": "Kérjük, először válassz egy játékot.",
+    "invalid_image_title": "Érvénytelen képformátum",
+    "invalid_image_message": "Kérjük, JPG, PNG vagy WebP formátumú képet válassz.",
+    "image_too_large_title": "Túl nagy kép",
+    "image_too_large_message": "A kép mérete nem haladhatja meg az 5 MB-ot."
   },
   "admin_add_platform": {
     "eyebrow": "GYŰJTEMÉNY KEZELÉSE",

@@ -3,6 +3,7 @@ import { getSeries } from "../api/series.js";
 import { supabase } from "../supabase.js";
 import { confirmDialog } from "../components/confirmDialog.js";
 import { deleteGameCover } from "../api/storage.js";
+import { t } from "../i18n.js";
 
 export async function initAdminAddGame(params = new URLSearchParams()) {
   const returnParams = new URLSearchParams(
@@ -33,8 +34,8 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
 
     if (!title) {
       confirmDialog({
-        title: "No Game Selected",
-        message: "Please select a game first.",
+        title: t("admin_add_game.no_game_title"),
+        message: t("admin_add_game.no_game_message"),
         alertOnly: true,
       });
       return;
@@ -58,8 +59,8 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
 
     if (!title) {
       confirmDialog({
-        title: "No Game Selected",
-        message: "Please select a game first.",
+        title: t("admin_add_game.no_game_title"),
+        message: t("admin_add_game.no_game_message"),
         alertOnly: true,
       });
       return;
@@ -259,7 +260,33 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
       .getElementById("game-description")
       .value.trim();
 
+    let uploadedCoverUrl = null;
+
     try {
+      // Check for duplicate games before creating series or uploading covers
+      const { data: existingGames, error: duplicateError } = await supabase
+        .from("games")
+        .select("id, title")
+        .eq("platform_id", Number(platformId));
+
+      if (duplicateError) throw duplicateError;
+
+      const duplicate = existingGames.some(
+        (game) =>
+          String(game.id) !== String(gameId) &&
+          game.title.trim().toLowerCase() === title.toLowerCase(),
+      );
+
+      if (duplicate) {
+        await confirmDialog({
+          title: t("admin_add_game.duplicate_title"),
+          message: t("admin_add_game.duplicate_message"),
+          alertOnly: true,
+        });
+
+        return;
+      }
+
       // Automatically create a missing IGDB series when saving
       if (pendingIgdbSeries && !seriesSelect.value) {
         const {
@@ -371,6 +398,7 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
           .getPublicUrl(fileName);
 
         gameData.cover_url = publicUrlData.publicUrl;
+        uploadedCoverUrl = gameData.cover_url;
       }
 
       if (isEditing) {
@@ -392,6 +420,8 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
 
       if (result.error) throw result.error;
 
+      uploadedCoverUrl = null;
+
       // Remove the old uploaded cover only after saving succeeds
       if (isEditing && oldCoverUrl && oldCoverUrl !== gameData.cover_url) {
         try {
@@ -407,8 +437,27 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
     } catch (error) {
       console.error("Failed to save game:", error);
 
-      errorMessage.textContent = error.message;
-      errorMessage.hidden = false;
+      if (uploadedCoverUrl) {
+        try {
+          await deleteGameCover(uploadedCoverUrl);
+        } catch (cleanupError) {
+          console.warn("Uploaded cover cleanup failed:", cleanupError);
+        }
+      }
+
+      if (
+        error.code === "23505" &&
+        error.message.includes("games_user_platform_title_unique")
+      ) {
+        await confirmDialog({
+          title: t("admin_add_game.duplicate_title"),
+          message: t("admin_add_game.duplicate_message"),
+          alertOnly: true,
+        });
+      } else {
+        errorMessage.textContent = error.message;
+        errorMessage.hidden = false;
+      }
     } finally {
       saveButton.disabled = false;
       saveButton.textContent = isEditing ? "Update Game" : "Save Game";
@@ -455,10 +504,11 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       await confirmDialog({
-        title: "Image Too Large",
-        message: "The image must be smaller than 5 MB.",
+        title: t("admin_add_game.invalid_image_title"),
+        message: t("admin_add_game.invalid_image_message"),
         alertOnly: true,
       });
+
       coverFileInput.value = "";
       coverPreview.hidden = true;
       return;
@@ -466,10 +516,11 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
 
     if (file.size > 5 * 1024 * 1024) {
       await confirmDialog({
-        title: "Invalid Image Format",
-        message: "Please select a JPG, PNG or WebP image.",
+        title: t("admin_add_game.image_too_large_title"),
+        message: t("admin_add_game.image_too_large_message"),
         alertOnly: true,
       });
+
       coverFileInput.value = "";
       coverPreview.hidden = true;
       return;

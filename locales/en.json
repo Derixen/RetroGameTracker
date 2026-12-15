@@ -132,7 +132,15 @@
     "find_walkthrough": "Find Walkthrough",
     "walkthrough_help": "Optional. Add a YouTube walkthrough video or playlist.",
     "save_game": "Save Game",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "duplicate_title": "Game Already Added",
+    "duplicate_message": "This game has already been added to your collection for this platform.",
+    "no_game_title": "No Game Selected",
+    "no_game_message": "Please select a game first.",
+    "invalid_image_title": "Invalid Image Format",
+    "invalid_image_message": "Please select a JPG, PNG or WebP image.",
+    "image_too_large_title": "Image Too Large",
+    "image_too_large_message": "The image must be smaller than 5 MB."
   },
 
   "admin_add_platform": {
