@@ -1311,5 +1311,11 @@
     "url_placeholder": "https://example.com",
     "visible": "Látható a felhasználók számára",
     "visible_status": "Látható"
+  },
+  "pagination": {
+    "previous": "Előző oldal",
+    "next": "Következő oldal",
+    "page_size": "Játékok száma oldalanként",
+    "showing": "{start}–{end}. játék, összesen {total}"
   }
 }

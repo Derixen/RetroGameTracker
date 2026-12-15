@@ -1,3 +1,5 @@
+import { t } from "../i18n.js";
+
 export function createPagination(container, onPageChange) {
   let currentPage = 1;
   let pageSize = 24;
@@ -7,7 +9,7 @@ export function createPagination(container, onPageChange) {
     <div class="flex flex-col items-center gap-3">
       <div class="flex flex-wrap items-center justify-center gap-2">
         <button type="button" data-prev class="filter-pill"
-          aria-label="Previous page">
+          aria-label="${t("pagination.previous")}">
           <i data-lucide="chevron-left"></i>
         </button>
 
@@ -16,14 +18,14 @@ export function createPagination(container, onPageChange) {
         </div>
 
         <button type="button" data-next class="filter-pill"
-          aria-label="Next page">
+          aria-label="${t("pagination.next")}">
           <i data-lucide="chevron-right"></i>
         </button>
 
         <select data-size
           class="theme-input px-3 py-2 text-sm"
           style="width: 80px; flex-shrink: 0;"
-          aria-label="Games per page">
+          aria-label="${t("pagination.page_size")}">
           <option value="24">24</option>
           <option value="48">48</option>
           <option value="96">96</option>
@@ -50,7 +52,11 @@ export function createPagination(container, onPageChange) {
     const start = (currentPage - 1) * pageSize;
     const end = Math.min(start + pageSize, total);
 
-    info.textContent = `Showing ${total ? start + 1 : 0}–${end} of ${total} games`;
+    info.textContent = t("pagination.showing", {
+      start: total ? start + 1 : 0,
+      end,
+      total,
+    });
 
     prev.disabled = currentPage === 1;
     next.disabled = currentPage === totalPages;

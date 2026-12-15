@@ -1339,5 +1339,11 @@
     "error_title": "Something Went Wrong",
     "error_description": "We couldn't load this page. Please try again.",
     "retry": "Try Again"
+  },
+  "pagination": {
+    "previous": "Previous page",
+    "next": "Next page",
+    "page_size": "Games per page",
+    "showing": "Showing {start}–{end} of {total} games"
   }
 }
