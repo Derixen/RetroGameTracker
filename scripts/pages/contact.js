@@ -1,4 +1,5 @@
 import { t } from "../i18n.js";
+import { supabaseUrl } from "../supabase.js";
 
 // Replace with your PUBLIC Cloudflare Turnstile Site Key.
 
@@ -90,7 +91,7 @@ export function initContact() {
 
     try {
       const response = await fetch(
-        "https://ybkwqmefcwupavhlsxyb.supabase.co/functions/v1/send-contact-message",
+        `${supabaseUrl}/functions/v1/send-contact-message`,
         {
           method: "POST",
           headers: {
