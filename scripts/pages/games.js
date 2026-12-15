@@ -7,6 +7,9 @@ export async function initGames(params = new URLSearchParams()) {
   const controller = new AbortController();
   const signal = controller.signal;
   let games = [];
+  let currentPage = 1;
+  let pageSize = 24;
+  let totalPages = 1;
   const requestedFilter = params.get("filter");
 
   const validFilters = [
@@ -122,6 +125,12 @@ export async function initGames(params = new URLSearchParams()) {
   const count = document.getElementById("game-count");
   const search = document.getElementById("game-search");
   const sidebarSearch = document.getElementById("sidebar-search");
+  const pagination = document.getElementById("game-pagination");
+  const paginationInfo = document.getElementById("game-pagination-info");
+  const pagePrev = document.getElementById("game-page-prev");
+  const pageNext = document.getElementById("game-page-next");
+  const pageNumbers = document.getElementById("game-page-numbers");
+  const pageSizeSelect = document.getElementById("game-page-size");
 
   if (sidebarSearch?.value) {
     search.value = sidebarSearch.value;
@@ -305,8 +314,51 @@ export async function initGames(params = new URLSearchParams()) {
 
     return row;
   }
+  function renderPagination(total) {
+    totalPages = Math.max(1, Math.ceil(total / pageSize));
+    currentPage = Math.min(currentPage, totalPages);
 
-  function renderGames() {
+    pagination.hidden = total === 0;
+
+    const start = (currentPage - 1) * pageSize;
+    const end = Math.min(start + pageSize, total);
+
+    paginationInfo.textContent = `Showing ${start + 1}–${end} of ${total} games`;
+
+    pagePrev.disabled = currentPage === 1;
+    pageNext.disabled = currentPage === totalPages;
+
+    pageNumbers.replaceChildren();
+
+    const firstPage = Math.max(1, Math.min(currentPage - 2, totalPages - 4));
+
+    const lastPage = Math.min(totalPages, firstPage + 4);
+
+    for (let page = firstPage; page <= lastPage; page++) {
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "filter-pill";
+      button.textContent = page;
+
+      button.classList.toggle("selected", page === currentPage);
+
+      if (page === currentPage) {
+        button.setAttribute("aria-current", "page");
+      }
+
+      button.addEventListener("click", () => {
+        currentPage = page;
+        renderGames(false);
+      });
+
+      pageNumbers.append(button);
+    }
+
+    return start;
+  }
+  function renderGames(resetPage = true) {
+    if (resetPage !== false) currentPage = 1;
     const query = search.value.trim().toLowerCase();
 
     const filtered = games.filter((game) => {
@@ -407,7 +459,10 @@ export async function initGames(params = new URLSearchParams()) {
       ? "Try another search or filter."
       : "Once your database is connected, your collection will appear here automatically.";
 
-    for (const game of filtered) {
+    const start = renderPagination(filtered.length);
+    const visibleGames = filtered.slice(start, start + pageSize);
+
+    for (const game of visibleGames) {
       if (currentView === "list") {
         gameListBody.append(createGameListRow(game));
       } else {
@@ -489,6 +544,36 @@ export async function initGames(params = new URLSearchParams()) {
     { signal },
   );
   search.addEventListener("input", renderGames, { signal });
+  pagePrev.addEventListener(
+    "click",
+    () => {
+      if (currentPage > 1) {
+        currentPage--;
+        renderGames(false);
+      }
+    },
+    { signal },
+  );
+
+  pageNext.addEventListener(
+    "click",
+    () => {
+      if (currentPage < totalPages) {
+        currentPage++;
+        renderGames(false);
+      }
+    },
+    { signal },
+  );
+
+  pageSizeSelect.addEventListener(
+    "change",
+    () => {
+      pageSize = Number(pageSizeSelect.value);
+      renderGames();
+    },
+    { signal },
+  );
   sortButton.addEventListener(
     "click",
     () => {
@@ -540,7 +625,7 @@ export async function initGames(params = new URLSearchParams()) {
       localStorage.setItem("gameView", currentView);
 
       updateView();
-      renderGames();
+      renderGames(false);
       view.blur();
     },
     { signal },
