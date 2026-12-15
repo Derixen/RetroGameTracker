@@ -176,6 +176,63 @@
     </div>
   </div>
 
+  <section
+    id="game-collection-section"
+    class="game-card static-card mt-6 p-6"
+    hidden
+  >
+    <div class="flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold">
+          <i
+            data-lucide="package"
+            class="mr-2 inline-block h-6 w-6 text-cyan-400"
+          ></i>
+          <span data-i18n="game_collection.title"> My Game Collection </span>
+        </h2>
+
+        <p
+          class="mt-1 text-sm text-slate-400"
+          data-i18n="game_collection.subtitle"
+        >
+          Your personal copies of this game
+        </p>
+      </div>
+
+      <button
+        id="collection-add"
+        type="button"
+        class="btn-primary inline-flex items-center gap-2 px-4 py-2"
+      >
+        <i data-lucide="plus" class="h-4 w-4"></i>
+        <span data-i18n="game_collection.add">Add Copy</span>
+      </button>
+    </div>
+
+    <div id="collection-list" class="mt-6 space-y-4"></div>
+
+    <div
+      id="collection-empty"
+      class="mt-6 rounded-xl border border-dashed border-slate-600/40 p-8 text-center"
+      hidden
+    >
+      <i data-lucide="package" class="mx-auto mb-3 h-10 w-10 text-cyan-400"></i>
+
+      <h3 class="text-lg font-semibold" data-i18n="game_collection.empty_title">
+        No Collection Items Yet
+      </h3>
+
+      <p
+        class="mt-2 text-sm text-slate-400"
+        data-i18n="game_collection.empty_description"
+      >
+        Add your first copy of this game to your collection.
+      </p>
+    </div>
+
+    <p id="collection-error" class="mt-4 text-sm text-red-400" hidden></p>
+  </section>
+
   <!-- My Achievements -->
   <section
     id="game-achievements-section"
@@ -1048,3 +1105,300 @@
     class="grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4"
   ></div>
 </section>
+
+<dialog
+  id="collection-dialog"
+  class="confirm-dialog w-full max-w-2xl rounded-xl p-6 shadow-2xl"
+>
+  <form id="collection-form" class="space-y-5">
+    <h2 id="collection-dialog-title" class="text-xl font-bold">Add Copy</h2>
+
+    <div>
+      <label
+        class="mb-2 block text-sm"
+        for="collection-edition"
+        data-i18n="game_collection.edition"
+        >Edition</label
+      >
+      <input
+        id="collection-edition"
+        name="edition"
+        type="text"
+        maxlength="150"
+        class="theme-input w-full rounded-lg px-3 py-2"
+      />
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-ownership"
+          data-i18n="game_collection.ownership"
+          >Ownership</label
+        >
+        <select
+          id="collection-ownership"
+          name="ownership"
+          class="theme-select w-full"
+          required
+        >
+          <option value="owned" data-i18n="game_collection.options.owned">
+            Owned
+          </option>
+          <option value="wishlist" data-i18n="game_collection.options.wishlist">
+            Wishlist
+          </option>
+          <option
+            value="previously_owned"
+            data-i18n="game_collection.options.previously_owned"
+          >
+            Previously Owned
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-format"
+          data-i18n="game_collection.format"
+          >Format</label
+        >
+        <select
+          id="collection-format"
+          name="format"
+          class="theme-select w-full"
+        >
+          <option value="" data-i18n="game_collection.not_specified">
+            Not specified
+          </option>
+          <option value="physical" data-i18n="game_collection.options.physical">
+            Physical
+          </option>
+          <option value="digital" data-i18n="game_collection.options.digital">
+            Digital
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-completeness"
+          data-i18n="game_collection.completeness"
+          >Completeness</label
+        >
+        <select
+          id="collection-completeness"
+          name="completeness"
+          class="theme-select w-full"
+        >
+          <option value="" data-i18n="game_collection.not_specified">
+            Not specified
+          </option>
+          <option value="loose" data-i18n="game_collection.options.loose">
+            Loose
+          </option>
+          <option value="boxed" data-i18n="game_collection.options.boxed">
+            Boxed
+          </option>
+          <option value="cib" data-i18n="game_collection.options.cib">
+            Complete in Box (CIB)
+          </option>
+          <option value="sealed" data-i18n="game_collection.options.sealed">
+            Sealed
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-condition"
+          data-i18n="game_collection.condition"
+          >Condition</label
+        >
+        <select
+          id="collection-condition"
+          name="condition"
+          class="theme-select w-full"
+        >
+          <option value="" data-i18n="game_collection.not_specified">
+            Not specified
+          </option>
+          <option value="new" data-i18n="game_collection.options.new">
+            New
+          </option>
+          <option
+            value="excellent"
+            data-i18n="game_collection.options.excellent"
+          >
+            Excellent
+          </option>
+          <option
+            value="very_good"
+            data-i18n="game_collection.options.very_good"
+          >
+            Very Good
+          </option>
+          <option value="good" data-i18n="game_collection.options.good">
+            Good
+          </option>
+          <option value="fair" data-i18n="game_collection.options.fair">
+            Fair
+          </option>
+          <option value="poor" data-i18n="game_collection.options.poor">
+            Poor
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-region"
+          data-i18n="game_collection.region"
+          >Region</label
+        >
+        <select
+          id="collection-region"
+          name="region"
+          class="theme-select w-full"
+        >
+          <option value="" data-i18n="game_collection.not_specified">
+            Not specified
+          </option>
+          <option value="pal" data-i18n="game_collection.options.pal">
+            PAL
+          </option>
+          <option value="ntsc_u" data-i18n="game_collection.options.ntsc_u">
+            NTSC-U
+          </option>
+          <option value="ntsc_j" data-i18n="game_collection.options.ntsc_j">
+            NTSC-J
+          </option>
+          <option value="other" data-i18n="game_collection.options.other">
+            Other
+          </option>
+        </select>
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-purchase-date"
+          data-i18n="game_collection.purchase_date"
+        >
+          Purchase Date
+        </label>
+
+        <input
+          id="collection-purchase-date"
+          name="purchase_date"
+          type="date"
+          class="theme-input w-full rounded-lg px-3 py-2 h-10"
+        />
+      </div>
+
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-price"
+          data-i18n="game_collection.purchase_price"
+        >
+          Purchase Price
+        </label>
+
+        <input
+          id="collection-price"
+          name="purchase_price"
+          type="number"
+          min="0"
+          max="9999999999.99"
+          step="0.01"
+          class="theme-input w-full rounded-lg px-3 py-2 h-10"
+        />
+      </div>
+      <div>
+        <label
+          class="mb-2 block text-sm"
+          for="collection-currency"
+          data-i18n="game_collection.currency"
+          >Currency</label
+        >
+        <input
+          id="collection-currency"
+          name="purchase_currency"
+          type="text"
+          maxlength="3"
+          pattern="[A-Za-z]{3}"
+          class="theme-input w-full rounded-lg px-3 py-2 h-10 uppercase"
+        />
+
+        <p
+          class="mt-1 text-xs text-slate-400"
+          data-i18n="game_collection.currency_hint"
+        >
+          E.g. HUF, EUR, USD, GBP
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <label
+        class="mb-2 block text-sm"
+        for="collection-purchased-from"
+        data-i18n="game_collection.purchased_from"
+      >
+        Purchased From
+      </label>
+
+      <input
+        id="collection-purchased-from"
+        name="purchased_from"
+        type="text"
+        maxlength="200"
+        class="theme-input w-full rounded-lg px-3 py-2 h-10"
+      />
+    </div>
+
+    <div>
+      <label
+        class="mb-2 block text-sm"
+        for="collection-notes"
+        data-i18n="game_collection.notes"
+        >Collection Notes</label
+      >
+      <textarea
+        id="collection-notes"
+        name="notes"
+        rows="4"
+        maxlength="5000"
+        class="theme-input w-full"
+      ></textarea>
+    </div>
+
+    <p id="collection-form-error" class="text-sm text-red-400" hidden></p>
+
+    <div class="flex justify-end gap-3">
+      <button
+        id="collection-cancel"
+        type="button"
+        class="btn-secondary px-4 py-2"
+        data-i18n="common.cancel"
+      >
+        Cancel
+      </button>
+
+      <button
+        id="collection-save"
+        type="submit"
+        class="btn-primary px-4 py-2"
+        data-i18n="game_collection.save"
+      >
+        Save
+      </button>
+    </div>
+  </form>
+</dialog>

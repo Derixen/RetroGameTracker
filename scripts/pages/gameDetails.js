@@ -29,6 +29,7 @@ import {
 import { t } from "../i18n.js";
 import { deleteGameCover, deleteMemoryImage } from "../api/storage.js";
 import { visibleSectionsDialog } from "../components/visibleSectionsDialog.js";
+import { initGameCollection } from "../components/gameCollection.js";
 
 function formatCompletionTime(totalSeconds) {
   const hours = Math.floor(totalSeconds / 3600);
@@ -1385,6 +1386,11 @@ export async function initGameDetails(params = new URLSearchParams()) {
 
     const sections = [
       {
+        key: "collection",
+        id: "game-collection-section",
+        label: t("game_collection.title"),
+      },
+      {
         key: "achievements",
         id: "game-achievements-section",
         label: t("game_details.achievements.title"),
@@ -1421,13 +1427,20 @@ export async function initGameDetails(params = new URLSearchParams()) {
       },
     ];
 
-    let displayPreferences = game.display_preferences ?? {};
+    let displayPreferences = {
+      collection: false,
+      ...game.display_preferences,
+    };
 
     const settingsButton = document.getElementById("detail-visible-sections");
 
-    const availableSections = sections.filter(
-      (section) => !document.getElementById(section.id).hidden,
-    );
+    const availableSections = sections.filter((section) => {
+      if (section.key === "collection") {
+        return canManageGame;
+      }
+
+      return !document.getElementById(section.id).hidden;
+    });
 
     function applyDisplayPreferences() {
       for (const section of availableSections) {
@@ -1453,6 +1466,10 @@ export async function initGameDetails(params = new URLSearchParams()) {
     }
 
     applyDisplayPreferences();
+
+    if (canManageGame) {
+      await initGameCollection(gameId);
+    }
 
     settingsButton.hidden = !canManageGame;
 
