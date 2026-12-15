@@ -1,12 +1,9 @@
 import { supabase } from "../supabase.js";
-
 import { getGames } from "../api/games.js";
-
 import { createGameCard } from "../components/gameCard.js";
-
 import { t } from "../i18n.js";
-
 import { confirmDialog } from "../components/confirmDialog.js";
+import { createPagination } from "../components/pagination.js";
 
 export async function initPlatformDetails(params = new URLSearchParams()) {
   const loading = document.getElementById("platform-details-loading");
@@ -932,23 +929,34 @@ export async function initPlatformDetails(params = new URLSearchParams()) {
           (game) => game.platforms?.name === platform.name,
         );
 
-        gamesList.replaceChildren();
+        const pagination = createPagination(
+          document.getElementById("platform-games-pagination"),
+          renderPlatformGames,
+        );
 
-        for (const game of platformGames) {
-          const cardData = {
-            ...game,
+        function renderPlatformGames() {
+          const { start, end } = pagination.render(platformGames.length);
 
-            platform: game.platforms?.name,
+          const visibleGames = platformGames.slice(start, end);
 
-            year: game.release_year,
-          };
+          gamesList.replaceChildren();
 
-          gamesList.appendChild(createGameCard(cardData));
+          for (const game of visibleGames) {
+            const cardData = {
+              ...game,
+              platform: game.platforms?.name,
+              year: game.release_year,
+            };
+
+            gamesList.appendChild(createGameCard(cardData));
+          }
+
+          gamesEmpty.hidden = platformGames.length > 0;
+
+          window.lucide?.createIcons();
         }
 
-        gamesEmpty.hidden = platformGames.length > 0;
-
-        window.lucide?.createIcons();
+        renderPlatformGames();
       } catch (error) {
         console.error("Failed to load platform games:", error);
 

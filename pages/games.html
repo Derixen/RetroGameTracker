@@ -320,51 +320,7 @@
 </div>
 
 <!-- Pagination -->
-<div id="game-pagination" class="mt-6" hidden>
-  <div class="flex flex-col items-center gap-3">
-    <div class="flex flex-wrap items-center justify-center gap-2">
-      <button
-        id="game-page-prev"
-        type="button"
-        class="filter-pill"
-        aria-label="Previous page"
-      >
-        <i data-lucide="chevron-left"></i>
-      </button>
-
-      <div
-        id="game-page-numbers"
-        class="flex flex-wrap items-center justify-center gap-2"
-      ></div>
-
-      <button
-        id="game-page-next"
-        type="button"
-        class="filter-pill"
-        aria-label="Next page"
-      >
-        <i data-lucide="chevron-right"></i>
-      </button>
-
-      <select
-        id="game-page-size"
-        class="theme-input px-3 py-2 text-sm"
-        style="width: 80px; flex-shrink: 0"
-        aria-label="Games per page"
-      >
-        <option value="24">24</option>
-        <option value="48">48</option>
-        <option value="96">96</option>
-      </select>
-    </div>
-
-    <span
-      id="game-pagination-info"
-      class="text-sm opacity-70"
-      aria-live="polite"
-    ></span>
-  </div>
-</div>
+<div id="game-pagination" class="mt-6" hidden></div>
 
 <div id="empty-state" class="empty-state" hidden>
   <div class="empty-icon">🎮</div>
