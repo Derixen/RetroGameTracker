@@ -40,7 +40,19 @@
 
         <!-- Platform Information -->
         <div>
-          <h1 id="platform-detail-name" class="text-3xl font-bold"></h1>
+          <div class="flex items-center justify-between gap-4">
+            <h1 id="platform-detail-name" class="text-3xl font-bold"></h1>
+
+            <button
+              type="button"
+              id="platform-visible-sections"
+              class="filter-pill"
+              data-i18n-aria-label="visible_sections.title"
+              hidden
+            >
+              <i data-lucide="settings-2" class="h-4 w-4"></i>
+            </button>
+          </div>
 
           <p id="platform-detail-manufacturer" class="mt-2 text-pink-400"></p>
 
@@ -83,7 +95,7 @@
     <!-- ==========================================
          MY CONSOLE MODELS
          ========================================== -->
-    <section class="game-card static-card p-6">
+    <section id="platform-models-section" class="game-card static-card p-6">
       <div class="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2
@@ -147,7 +159,7 @@
   <!-- ==========================================
        MY GAMES
        ========================================== -->
-  <section class="game-card static-card p-6">
+  <section id="platform-games-section" class="game-card static-card p-6">
     <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
       <div>
         <h2 class="text-2xl font-bold">

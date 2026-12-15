@@ -4,6 +4,7 @@ import { createGameCard } from "../components/gameCard.js";
 import { t } from "../i18n.js";
 import { confirmDialog } from "../components/confirmDialog.js";
 import { createPagination } from "../components/pagination.js";
+import { visibleSectionsDialog } from "../components/visibleSectionsDialog.js";
 
 export async function initPlatformDetails(params = new URLSearchParams()) {
   const loading = document.getElementById("platform-details-loading");
@@ -976,6 +977,98 @@ export async function initPlatformDetails(params = new URLSearchParams()) {
     // SHOW PAGE
 
     // ==========================================
+
+    const {
+      data: { user },
+      error: preferencesAuthError,
+    } = await supabase.auth.getUser();
+
+    if (preferencesAuthError) throw preferencesAuthError;
+
+    if (user) {
+      const { data: userPlatform, error: preferencesError } = await supabase
+        .from("platform_display_preferences")
+        .select("display_preferences")
+        .eq("user_id", user.id)
+        .eq("platform_id", platformId)
+        .maybeSingle();
+
+      if (preferencesError) throw preferencesError;
+
+      let displayPreferences = userPlatform?.display_preferences ?? {};
+
+      const sections = [
+        {
+          key: "console_models",
+          id: "platform-models-section",
+          label: t("platform_details.models_title"),
+        },
+        {
+          key: "games",
+          id: "platform-games-section",
+          label: t("platform_details.games_title"),
+        },
+      ];
+
+      function applyDisplayPreferences() {
+        for (const section of sections) {
+          document.getElementById(section.id).hidden =
+            displayPreferences[section.key] === false;
+        }
+      }
+
+      applyDisplayPreferences();
+
+      const settingsButton = document.getElementById(
+        "platform-visible-sections",
+      );
+
+      settingsButton.hidden = false;
+
+      settingsButton.addEventListener("click", async () => {
+        settingsButton.disabled = true;
+
+        try {
+          const preferences = await visibleSectionsDialog(
+            sections,
+            displayPreferences,
+          );
+
+          if (preferences === null) return;
+
+          const { error } = await supabase
+            .from("platform_display_preferences")
+            .upsert(
+              {
+                user_id: user.id,
+                platform_id: Number(platformId),
+                display_preferences: preferences,
+              },
+              {
+                onConflict: "user_id,platform_id",
+              },
+            )
+            .select("display_preferences")
+            .single();
+
+          if (error) throw error;
+
+          displayPreferences = preferences;
+
+          applyDisplayPreferences();
+        } catch (error) {
+          console.error("Failed to save platform preferences:", error);
+
+          await confirmDialog({
+            title: t("visible_sections.error_title"),
+            message: t("visible_sections.error_message"),
+            alertOnly: true,
+          });
+        } finally {
+          settingsButton.disabled = false;
+        }
+      });
+    }
 
     loading.hidden = true;
 

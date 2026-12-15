@@ -1345,5 +1345,14 @@
     "next": "Next page",
     "page_size": "Games per page",
     "showing": "Showing {start}–{end} of {total} games"
+  },
+  "visible_sections": {
+    "title": "Visible Sections",
+    "description": "Choose which sections you want to display.",
+    "note": "Hidden sections retain all their saved data.",
+    "cancel": "Cancel",
+    "save": "Save",
+    "error_title": "Unable to Save",
+    "error_message": "Failed to save display preferences."
   }
 }

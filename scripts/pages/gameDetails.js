@@ -28,6 +28,7 @@ import {
 } from "../api/gameLinks.js";
 import { t } from "../i18n.js";
 import { deleteGameCover, deleteMemoryImage } from "../api/storage.js";
+import { visibleSectionsDialog } from "../components/visibleSectionsDialog.js";
 
 function formatCompletionTime(totalSeconds) {
   const hours = Math.floor(totalSeconds / 3600);
@@ -75,7 +76,8 @@ export async function initGameDetails(params = new URLSearchParams()) {
         series (name),
         favorite,
         in_progress,
-        completed
+        completed,
+        display_preferences
       `,
       )
       .eq("id", gameId)
@@ -452,6 +454,12 @@ export async function initGameDetails(params = new URLSearchParams()) {
           }
 
           updateSoundtrackAutoplay(autoplay);
+
+          if (game.display_preferences?.soundtrack === false) {
+            iframe.dataset.savedSrc = iframe.src;
+            iframe.removeAttribute("src");
+          }
+
           soundtrackPlayer.replaceChildren(iframe);
           soundtrackSection.hidden = false;
 
@@ -508,7 +516,11 @@ export async function initGameDetails(params = new URLSearchParams()) {
         }
         if (embedUrl) {
           const iframe = document.createElement("iframe");
-          iframe.src = embedUrl;
+          if (game.display_preferences?.walkthrough === false) {
+            iframe.dataset.savedSrc = embedUrl;
+          } else {
+            iframe.src = embedUrl;
+          }
           iframe.title = `${game.title} Walkthrough`;
           iframe.className = "aspect-video w-full";
           iframe.allow = "encrypted-media; picture-in-picture";
@@ -1370,6 +1382,121 @@ export async function initGameDetails(params = new URLSearchParams()) {
     // ==========================================
     // FINISH LOADING
     // ==========================================
+
+    const sections = [
+      {
+        key: "achievements",
+        id: "game-achievements-section",
+        label: t("game_details.achievements.title"),
+      },
+      {
+        key: "gaming_history",
+        id: "game-history-section",
+        label: t("game_details.history.title"),
+      },
+      {
+        key: "personal_memory",
+        id: "game-memory-section",
+        label: t("game_details.memory.title"),
+      },
+      {
+        key: "soundtrack",
+        id: "game-soundtrack-section",
+        label: t("game_details.media.soundtrack_title"),
+      },
+      {
+        key: "walkthrough",
+        id: "game-walkthrough-section",
+        label: t("game_details.media.walkthrough_title"),
+      },
+      {
+        key: "game_links",
+        id: "game-links-section",
+        label: t("game_details.links.title"),
+      },
+      {
+        key: "related_games",
+        id: "related-games-section",
+        label: t("game_details.related.title"),
+      },
+    ];
+
+    let displayPreferences = game.display_preferences ?? {};
+
+    const settingsButton = document.getElementById("detail-visible-sections");
+
+    const availableSections = sections.filter(
+      (section) => !document.getElementById(section.id).hidden,
+    );
+
+    function applyDisplayPreferences() {
+      for (const section of availableSections) {
+        const element = document.getElementById(section.id);
+        const isHidden = displayPreferences[section.key] === false;
+
+        element.hidden = isHidden;
+
+        if (section.key === "soundtrack" || section.key === "walkthrough") {
+          const iframe = element.querySelector("iframe");
+
+          if (!iframe) continue;
+
+          if (isHidden && iframe.hasAttribute("src")) {
+            iframe.dataset.savedSrc = iframe.src;
+            iframe.removeAttribute("src");
+          } else if (!isHidden && iframe.dataset.savedSrc) {
+            iframe.src = iframe.dataset.savedSrc;
+            delete iframe.dataset.savedSrc;
+          }
+        }
+      }
+    }
+
+    applyDisplayPreferences();
+
+    settingsButton.hidden = !canManageGame;
+
+    if (canManageGame) {
+      settingsButton.addEventListener("click", async () => {
+        settingsButton.disabled = true;
+
+        try {
+          const preferences = await visibleSectionsDialog(
+            availableSections,
+            displayPreferences,
+          );
+
+          if (preferences === null) return;
+
+          const { error } = await supabase
+            .from("games")
+            .update({ display_preferences: preferences })
+            .eq("id", gameId)
+            .eq("user_id", user.id)
+            .select("id")
+            .single();
+
+          if (error) throw error;
+
+          displayPreferences = preferences;
+
+          applyDisplayPreferences();
+        } catch (error) {
+          console.error("Failed to save display preferences:", error);
+
+          await confirmDialog({
+            title: t("visible_sections.error_title"),
+            message: t("visible_sections.error_message"),
+            alertOnly: true,
+          });
+        } finally {
+          settingsButton.disabled = false;
+        }
+      });
+    }
+
+    window.lucide?.createIcons();
+
     loading.hidden = true;
     content.hidden = false;
   } catch (error) {

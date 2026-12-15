@@ -1317,5 +1317,14 @@
     "next": "Következő oldal",
     "page_size": "Játékok száma oldalanként",
     "showing": "{start}–{end}. játék, összesen {total}"
+  },
+  "visible_sections": {
+    "title": "Látható szakaszok",
+    "description": "Válaszd ki, mely szakaszokat szeretnéd megjeleníteni.",
+    "note": "Az elrejtett szakaszok mentett adatai megmaradnak.",
+    "cancel": "Mégse",
+    "save": "Mentés",
+    "error_title": "Sikertelen mentés",
+    "error_message": "Nem sikerült menteni a megjelenítési beállításokat."
   }
 }
