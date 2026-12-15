@@ -1,6 +1,6 @@
 import { getGames } from "../api/games.js";
 import { supabase } from "../supabase.js";
-import { deleteOldCover } from "./adminAddGame.js";
+import { deleteGameCover } from "../api/storage.js";
 import { confirmDialog } from "../components/confirmDialog.js";
 import { t } from "../i18n.js";
 
@@ -140,7 +140,7 @@ export async function initAdminGames() {
 
             if (game.cover_url) {
               try {
-                await deleteOldCover(game.cover_url);
+                await deleteGameCover(game.cover_url);
               } catch (cleanupError) {
                 console.warn(
                   "Game deleted, but cover cleanup failed:",

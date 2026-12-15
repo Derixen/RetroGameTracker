@@ -2,6 +2,7 @@ import { getPlatforms } from "../api/platforms.js";
 import { getSeries } from "../api/series.js";
 import { supabase } from "../supabase.js";
 import { confirmDialog } from "../components/confirmDialog.js";
+import { deleteGameCover } from "../api/storage.js";
 
 export async function initAdminAddGame(params = new URLSearchParams()) {
   const returnParams = new URLSearchParams(
@@ -394,7 +395,7 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
       // Remove the old uploaded cover only after saving succeeds
       if (isEditing && oldCoverUrl && oldCoverUrl !== gameData.cover_url) {
         try {
-          await deleteOldCover(oldCoverUrl);
+          await deleteGameCover(oldCoverUrl);
         } catch (cleanupError) {
           console.warn("Old cover cleanup failed:", cleanupError);
         }
@@ -564,43 +565,4 @@ export async function initAdminAddGame(params = new URLSearchParams()) {
     errorMessage.textContent = "Failed to load platforms or game series.";
     errorMessage.hidden = false;
   }
-}
-
-export async function deleteOldCover(coverUrl) {
-  if (!coverUrl) return;
-
-  const bucketPath = "/storage/v1/object/public/game-covers/";
-
-  const url = new URL(coverUrl);
-  const pathIndex = url.pathname.indexOf(bucketPath);
-
-  // Never delete images outside our own Storage bucket
-  if (url.origin !== new URL(supabase.supabaseUrl).origin || pathIndex === -1) {
-    return;
-  }
-
-  const filePath = decodeURIComponent(
-    url.pathname.slice(pathIndex + bucketPath.length),
-  );
-
-  if (!filePath) return;
-
-  const {
-    data: { user },
-    error: authError,
-  } = await supabase.auth.getUser();
-
-  if (authError || !user) {
-    throw new Error("You must be signed in to delete a cover.");
-  }
-
-  if (!filePath.startsWith(`${user.id}/`)) {
-    return;
-  }
-
-  const { error } = await supabase.storage
-    .from("game-covers")
-    .remove([filePath]);
-
-  if (error) throw error;
 }

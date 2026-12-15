@@ -27,6 +27,8 @@ import {
   deleteGameLink,
 } from "../api/gameLinks.js";
 import { t } from "../i18n.js";
+import { deleteGameCover, deleteMemoryImage } from "../api/storage.js";
+
 function formatCompletionTime(totalSeconds) {
   const hours = Math.floor(totalSeconds / 3600);
   const minutes = Math.floor((totalSeconds % 3600) / 60);
@@ -248,6 +250,20 @@ export async function initGameDetails(params = new URLSearchParams()) {
           if (!confirmed) return;
           deleteButton.disabled = true;
           try {
+            // Retrieve the authenticated user.
+            const {
+              data: { user: currentUser },
+              error: authError,
+            } = await supabase.auth.getUser();
+
+            if (authError || !currentUser) {
+              throw new Error("You must be signed in to delete a game.");
+            }
+
+            // Retrieve the memory before cascading deletion.
+            const memoryToDelete = await getGameMemory(game.id, currentUser.id);
+
+            // Delete the game and its associated database records.
             const { data, error } = await supabase
               .from("games")
               .delete()
@@ -257,6 +273,27 @@ export async function initGameDetails(params = new URLSearchParams()) {
             if (!data?.length) {
               throw new Error("Game was not deleted. Check your permissions.");
             }
+
+            // Remove the uploaded game cover.
+            try {
+              await deleteGameCover(game.cover_url);
+            } catch (cleanupError) {
+              console.warn(
+                "Game deleted, but cover cleanup failed:",
+                cleanupError,
+              );
+            }
+
+            // Remove the uploaded memory image.
+            try {
+              await deleteMemoryImage(memoryToDelete?.image_path, game.id);
+            } catch (cleanupError) {
+              console.warn(
+                "Game deleted, but memory image cleanup failed:",
+                cleanupError,
+              );
+            }
+
             window.location.hash = "#/games";
           } catch (error) {
             console.error("Failed to delete game:", error);
