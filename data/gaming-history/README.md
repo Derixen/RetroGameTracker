@@ -1,13 +1,17 @@
-# RetroTrack: On This Day data feed
+# RetroTrack: On This Day
 
-This branch is reserved for public historical gaming data. It is not a deployment branch.
+The public website reads `data/gaming-history/today.json` directly from this branch. No Supabase database or GitHub Actions import is necessary.
 
-The scheduled research task creates one UTF-8 JSON file per calendar day:
-`data/gaming-history/MM-DD.json` (for example, `data/gaming-history/12-18.json`).
+The scheduled research task replaces the contents of the same UTF-8 JSON file in a single GitHub commit. It never deletes the file before writing. Git history retains previous versions.
 
-Each file is a JSON array containing exactly two distinct events. Each object has these fields:
+## JSON contract
 
-- `event_date`: original release date in YYYY-MM-DD format (month and day must match the filename; do not use today's year unless it really is the release year).
+The root object has two keys:
+- `date`: today's local calendar date in Europe/Budapest, YYYY-MM-DD.
+- `events`: an array containing exactly two distinct historical events.
+
+Each event has these fields:
+- `event_date`: original release date in YYYY-MM-DD format; month and day must match the root date.
 - `event_type`: either `game_release` or `console_release`.
 - `title`: official or commonly recognized name.
 - `platform`: specific platform or console name.
@@ -17,4 +21,6 @@ Each file is a JSON array containing exactly two distinct events. Each object ha
 
 Use independently researched, verifiable dates and original descriptions. Do not copy source prose, guess missing dates, include images, or insert HTML. Never store credentials, user data, unpublished material, database commands, or executable code here.
 
-If the date file already exists, do not overwrite it. If two events cannot be sufficiently verified, leave the file absent and report the failure for review. The import process will validate and deduplicate data before publishing. Until that process is installed and tested, these files do not affect the database or live website.
+If the current file already contains today's date and two valid events, leave it unchanged. If two events cannot be sufficiently verified, leave the previous file intact and report failure. The website must compare the feed date with the current Budapest calendar date and not show stale data.
+
+This branch is reserved for public data. It is not a deployment branch, and the agent must never modify application code or the default branch.
