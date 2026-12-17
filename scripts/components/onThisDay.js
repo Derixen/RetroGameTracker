@@ -1,4 +1,4 @@
-import { getOnThisDay } from "../api/gamingHistory.js";
+import { getOnThisDay, getHistoryDate, HISTORY_TIME_ZONE } from "../api/gamingHistory.js";
 import { t, getLanguage } from "../i18n.js";
 
 export async function initOnThisDay() {
@@ -11,6 +11,7 @@ export async function initOnThisDay() {
   dateHeading.textContent = new Intl.DateTimeFormat(getLanguage(), {
     month: "long",
     day: "numeric",
+    timeZone: HISTORY_TIME_ZONE,
   }).format(today);
 
   list.replaceChildren();
@@ -40,7 +41,7 @@ export async function initOnThisDay() {
 
 function createHistoryCard(event, today) {
   const year = Number(event.event_date.slice(0, 4));
-  const anniversary = today.getFullYear() - year;
+  const anniversary = Number(getHistoryDate(today).slice(0, 4)) - year;
 
   const card = document.createElement("article");
 
