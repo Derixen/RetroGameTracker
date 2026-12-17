@@ -1273,5 +1273,16 @@
     "error_title": "Etwas ist schiefgelaufen",
     "error_description": "Wir konnten diese Seite nicht laden. Bitte versuche es erneut.",
     "retry": "Erneut versuchen"
+  },
+  "gaming_history": {
+    "eyebrow": "RETRO-SPIELEGESCHICHTE",
+    "title": "An diesem Tag",
+    "subtitle": "Entdecke Momente der Retro-Videospielgeschichte",
+    "game_release": "Spielveröffentlichung",
+    "console_release": "Konsolenveröffentlichung",
+    "years_ago": "vor {years} Jahren",
+    "source": "Quelle ansehen",
+    "empty": "Für heute sind noch keine historischen Ereignisse verfügbar.",
+    "error": "Historische Ereignisse konnten nicht geladen werden."
   }
 }
