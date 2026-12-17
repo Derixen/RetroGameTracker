@@ -1380,5 +1380,16 @@
       "ntsc_j": "NTSC-J",
       "other": "Egyéb"
     }
+  },
+  "gaming_history": {
+    "eyebrow": "RETRO JÁTÉKTÖRTÉNELEM",
+    "title": "Ezen a napon",
+    "subtitle": "Fedezd fel a retro videojátékok történelmének pillanatait",
+    "game_release": "Játékmegjelenés",
+    "console_release": "Konzolmegjelenés",
+    "years_ago": "{years} éve",
+    "source": "Forrás megtekintése",
+    "empty": "Ehhez a naphoz még nincsenek rögzített történelmi események.",
+    "error": "Nem sikerült betölteni a történelmi eseményeket."
   }
 }

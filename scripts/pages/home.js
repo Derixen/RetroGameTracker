@@ -2,8 +2,13 @@ import { getGames } from "../api/games.js";
 import { createGameCard } from "../components/gameCard.js";
 import { t } from "../i18n.js";
 import { initHomeBanner } from "../components/homeBanner.js";
+import { initOnThisDay } from "../components/onThisDay.js";
 
 export async function initHome() {
+  initOnThisDay().catch((error) => {
+    console.error("Failed to initialize On This Day:", error);
+  });
+
   initHomeBanner().catch((error) => {
     console.error("Failed to initialize home banner:", error);
   });

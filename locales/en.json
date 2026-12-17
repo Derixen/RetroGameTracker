@@ -1408,5 +1408,16 @@
       "ntsc_j": "NTSC-J",
       "other": "Other"
     }
+  },
+  "gaming_history": {
+    "eyebrow": "RETRO GAMING HISTORY",
+    "title": "On This Day",
+    "subtitle": "Discover moments in retro gaming history",
+    "game_release": "Game Release",
+    "console_release": "Console Release",
+    "years_ago": "{years} years ago",
+    "source": "View Source",
+    "empty": "No historical events recorded for today yet.",
+    "error": "Failed to load historical events."
   }
 }
