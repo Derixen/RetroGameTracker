@@ -3123,3 +3123,11 @@ html {
     grid-template-columns: repeat(auto-fill, minmax(140px, 180px));
   }
 }
+/* Maximum page content width */
+#page-content:has(#home-history-section),
+#page-content:has(#game-grid),
+#page-content:has(#platform-grid),
+#page-content:has(#series-grid) {
+  max-width: 1440px;
+  margin-inline: 0 auto;
+}
