@@ -5998,6 +5998,33 @@ html {
   margin-inline: 0 auto;
 }
 
+/* Homepage panel headings */
+
+#page-content:has(#home-history-section) .page-heading:not(:has(#page-title)) {
+  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+}
+
+#page-content:has(#home-history-section)
+  .page-heading:not(:has(#page-title))
+  .eyebrow {
+  display: none;
+}
+
+.home-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-panel-title svg {
+  width: 20px;
+  height: 20px;
+  color: #38b9d2;
+  flex-shrink: 0;
+}
+
 .file\:mr-3::file-selector-button {
   margin-right: 0.75rem;
 }

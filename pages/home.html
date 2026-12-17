@@ -155,8 +155,9 @@
           COLLECTION BREAKDOWN
         </p>
 
-        <h2 class="text-xl font-bold">
-          <span data-i18n="home.breakdown_title"> Games by Platform </span>
+        <h2 class="home-panel-title text-xl font-bold">
+          <i data-lucide="chart-column"></i>
+          <span data-i18n="home.breakdown_title">Games by Platform</span>
           <span class="text-slate-400" data-i18n="home.breakdown_top_three">
             (Top 3)
           </span>
@@ -217,8 +218,11 @@
           YOUR NEXT ADVENTURE
         </p>
 
-        <h2 class="text-xl font-bold" data-i18n="home.recommendation_heading">
-          What Should I Play Next?
+        <h2 class="home-panel-title text-xl font-bold">
+          <i data-lucide="gamepad-2"></i>
+          <span data-i18n="home.recommendation_heading">
+            What Should I Play Next?
+          </span>
         </h2>
 
         <p data-i18n="home.recommendation_subtitle">
@@ -287,20 +291,17 @@
     </div>
   </section>
 </div>
+
 <!-- On This Day -->
 <section id="home-history-section" class="mt-8">
   <div class="page-heading">
     <div>
-      <p class="eyebrow" data-i18n="gaming_history.eyebrow">
-        RETRO GAMING HISTORY
-      </p>
-
-      <h2 class="text-xl font-bold">
-        <i
-          data-lucide="calendar-days"
-          class="mr-2 inline-block h-5 w-5 text-cyan-400"
-        ></i>
-        <span data-i18n="gaming_history.title"> On This Day </span>
+      <h2 class="home-panel-title text-xl font-bold">
+        <i data-lucide="calendar-days"></i>
+        <span data-i18n="gaming_history.title">On This Day</span>
+        <span class="text-slate-400">
+          (<span id="home-history-date"></span>)
+        </span>
       </h2>
 
       <p data-i18n="gaming_history.subtitle">
@@ -309,29 +310,27 @@
     </div>
   </div>
 
-  <div class="game-card static-card p-6">
-    <h3 id="home-history-date" class="mb-5 text-lg font-bold"></h3>
+  <div
+    id="home-history-events"
+    class="grid grid-cols-1 gap-4 xl:grid-cols-2"
+  ></div>
 
-    <div
-      id="home-history-events"
-      class="grid grid-cols-1 gap-4 xl:grid-cols-2"
-    ></div>
-
-    <p
-      id="home-history-empty"
-      class="py-6 text-center text-sm text-slate-400"
-      hidden
-    ></p>
-  </div>
+  <p
+    id="home-history-empty"
+    class="py-6 text-center text-sm text-slate-400"
+    hidden
+  ></p>
 </section>
+
 <!-- Recently Added Games -->
 <section class="mt-10">
   <div class="page-heading">
     <div>
       <p class="eyebrow" data-i18n="home.recent_eyebrow">LATEST ADDITIONS</p>
 
-      <h2 class="text-xl font-bold" data-i18n="home.recent_heading">
-        Recently Added Games
+      <h2 class="home-panel-title text-xl font-bold">
+        <i data-lucide="clock"></i>
+        <span data-i18n="home.recent_heading">Recently Added Games</span>
       </h2>
 
       <p data-i18n="home.recent_description">
@@ -351,10 +350,9 @@
         RETRO SOUNDTRACKS
       </p>
 
-      <h2 class="text-xl font-bold">
-        🎵
-        <span data-i18n="home.soundtrack_heading"> Now Playing </span>
-        🎵
+      <h2 class="home-panel-title text-xl font-bold">
+        <i data-lucide="music"></i>
+        <span data-i18n="home.soundtrack_heading">Now Playing</span>
       </h2>
 
       <p data-i18n="home.soundtrack_description">
