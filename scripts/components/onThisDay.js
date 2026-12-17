@@ -1,4 +1,8 @@
-import { getOnThisDay, getHistoryDate, HISTORY_TIME_ZONE } from "../api/gamingHistory.js";
+import {
+  getOnThisDay,
+  getHistoryDate,
+  HISTORY_TIME_ZONE,
+} from "../api/gamingHistory.js";
 import { t, getLanguage } from "../i18n.js";
 
 export async function initOnThisDay() {
@@ -45,8 +49,7 @@ function createHistoryCard(event, today) {
 
   const card = document.createElement("article");
 
-  card.className =
-    "flex items-start gap-4 rounded-xl border border-slate-600/30 p-4";
+  card.className = "game-card static-card flex items-start gap-4 p-5";
 
   card.innerHTML = `
     <img
