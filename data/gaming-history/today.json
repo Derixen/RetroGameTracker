@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "events": [
     {
-      "event_date": "1987-12-17",
+      "event_date": "1987-12-18",
       "event_type": "game_release",
-      "title": "Mega Man (Rockman)",
+      "title": "Final Fantasy",
       "platform": "Famicom",
       "region": "Japan",
       "descriptions": {
-        "en": "Capcom launched the first Mega Man game in Japan, introducing its stage-selection system and the ability to acquire defeated bosses' weapons.",
-        "hu": "A Capcom Japánban megjelentette az első Mega Man játékot, amelyben a játékos szabadon választhatott a pályák közül, és megszerezhette a legyőzött főellenfelek fegyvereit.",
-        "de": "Capcom veröffentlichte in Japan das erste Mega-Man-Spiel mit frei wählbaren Leveln und der Möglichkeit, die Waffen besiegter Bosse zu übernehmen.",
-        "el": "Η Capcom κυκλοφόρησε στην Ιαπωνία το πρώτο Mega Man, με ελεύθερη επιλογή επιπέδων και τη δυνατότητα απόκτησης των όπλων των ηττημένων αρχηγών."
+        "en": "Square launched its role-playing series with an adventure featuring four customizable heroes and turn-based battles.",
+        "hu": "A Square egy négy, szabadon összeállítható hősből álló csapat kalandjával és körökre osztott harcokkal indította útjára szerepjáték-sorozatát.",
+        "de": "Square begründete seine Rollenspielreihe mit einem Abenteuer für eine frei zusammenstellbare Vierergruppe und rundenbasierten Kämpfen.",
+        "el": "Η Square εγκαινίασε τη σειρά παιχνιδιών ρόλων με μια περιπέτεια τεσσάρων ηρώων που επιλέγει ο παίκτης και μάχες με γύρους."
       },
-      "source_url": "https://www.nintendo.com/jp/famicom/history/index.html"
+      "source_url": "https://gamefaqs.gamespot.com/nes/522595-final-fantasy/data"
     },
     {
-      "event_date": "1999-12-17",
+      "event_date": "1998-12-18",
       "event_type": "game_release",
-      "title": "Mario Party 2",
+      "title": "Mario Party",
       "platform": "Nintendo 64",
       "region": "Japan",
       "descriptions": {
-        "en": "The second Mario Party arrived in Japan, bringing themed game boards, costumes and multiplayer minigames to Nintendo 64.",
-        "hu": "Japánban megjelent a második Mario Party, amely tematikus játéktáblákat, jelmezeket és többszereplős minijátékokat hozott a Nintendo 64-re.",
-        "de": "Der zweite Teil von Mario Party erschien in Japan und brachte thematische Spielbretter, Kostüme und Mehrspieler-Minispiele auf das Nintendo 64.",
-        "el": "Το δεύτερο Mario Party κυκλοφόρησε στην Ιαπωνία, φέρνοντας θεματικά ταμπλό, στολές και μίνι παιχνίδια για πολλούς παίκτες στο Nintendo 64."
+        "en": "Hudson Soft's original Mario Party brought digital board games and competitive minigames together for up to four players.",
+        "hu": "A Hudson Soft első Mario Party játéka virtuális társasjátékokat és versengő minijátékokat ötvözött, akár négy játékos számára.",
+        "de": "Hudson Softs erstes Mario Party vereinte digitale Brettspiele und kompetitive Minispiele für bis zu vier Spieler.",
+        "el": "Το πρώτο Mario Party της Hudson Soft συνδύασε ψηφιακά επιτραπέζια παιχνίδια και ανταγωνιστικά μίνι παιχνίδια για έως τέσσερις παίκτες."
       },
-      "source_url": "https://www.mobygames.com/game/6521/mario-party-2/releases/"
+      "source_url": "https://www.mobygames.com/game/3537/mario-party/releases/"
     }
   ]
 }
