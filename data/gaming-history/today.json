@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "events": [
     {
-      "event_date": "1987-12-18",
+      "event_date": "1986-12-19",
       "event_type": "game_release",
-      "title": "Final Fantasy",
-      "platform": "Famicom",
+      "title": "Kid Icarus",
+      "platform": "Famicom Disk System",
       "region": "Japan",
       "descriptions": {
-        "en": "Square launched its role-playing series with an adventure featuring four customizable heroes and turn-based battles.",
-        "hu": "A Square egy négy, szabadon összeállítható hősből álló csapat kalandjával és körökre osztott harcokkal indította útjára szerepjáték-sorozatát.",
-        "de": "Square begründete seine Rollenspielreihe mit einem Abenteuer für eine frei zusammenstellbare Vierergruppe und rundenbasierten Kämpfen.",
-        "el": "Η Square εγκαινίασε τη σειρά παιχνιδιών ρόλων με μια περιπέτεια τεσσάρων ηρώων που επιλέγει ο παίκτης και μάχες με γύρους."
+        "en": "Nintendo introduced Pit in an action-platforming adventure inspired by Greek mythology, combining vertical climbs and side-scrolling stages on a quest to rescue Palutena.",
+        "hu": "A Nintendo bemutatta Pit karakterét a görög mitológia ihlette akció-platformjátékban, amelyben függőlegesen és oldalirányban haladó pályákon kell megmenteni Palutenát.",
+        "de": "Nintendo stellte Pit in einem von der griechischen Mythologie inspirierten Action-Jump-'n'-Run vor, in dem er vertikale Kletterpassagen und seitlich scrollende Level meistert, um Palutena zu retten.",
+        "el": "Η Nintendo παρουσίασε τον Pit σε μια περιπέτεια δράσης και πλατφόρμας εμπνευσμένη από την ελληνική μυθολογία, με κάθετες αναβάσεις και πίστες οριζόντιας κύλισης για τη διάσωση της Palutena."
       },
-      "source_url": "https://gamefaqs.gamespot.com/nes/522595-final-fantasy/data"
+      "source_url": "https://www.nintendo.com/jp/famicom/software/fmc-ptm/index.html"
     },
     {
-      "event_date": "1998-12-18",
+      "event_date": "2002-12-19",
       "event_type": "game_release",
-      "title": "Mario Party",
-      "platform": "Nintendo 64",
+      "title": "Sonic Advance 2",
+      "platform": "Game Boy Advance",
       "region": "Japan",
       "descriptions": {
-        "en": "Hudson Soft's original Mario Party brought digital board games and competitive minigames together for up to four players.",
-        "hu": "A Hudson Soft első Mario Party játéka virtuális társasjátékokat és versengő minijátékokat ötvözött, akár négy játékos számára.",
-        "de": "Hudson Softs erstes Mario Party vereinte digitale Brettspiele und kompetitive Minispiele für bis zu vier Spieler.",
-        "el": "Το πρώτο Mario Party της Hudson Soft συνδύασε ψηφιακά επιτραπέζια παιχνίδια και ανταγωνιστικά μίνι παιχνίδια για έως τέσσερις παίκτες."
+        "en": "Sega's handheld sequel emphasized high-speed platforming with a new boost mechanic and introduced Cream the Rabbit and her Chao companion Cheese.",
+        "hu": "A Sega kézikonzolos folytatása az új gyorsítási mechanikával a száguldásra helyezte a hangsúlyt, és bemutatta Creamet, a nyuszit, valamint Chao társát, Cheese-t.",
+        "de": "Segas Handheld-Fortsetzung setzte mit einer neuen Boost-Mechanik auf rasantes Plattformspiel und führte Cream the Rabbit sowie ihren Chao-Begleiter Cheese ein.",
+        "el": "Η συνέχεια της Sega για τη φορητή κονσόλα έδωσε έμφαση στη γρήγορη δράση με έναν νέο μηχανισμό επιτάχυνσης και παρουσίασε την Cream the Rabbit και τον σύντροφό της, τον Chao Cheese."
       },
-      "source_url": "https://www.mobygames.com/game/3537/mario-party/releases/"
+      "source_url": "https://sonic.sega.jp/SonicChannel/gametitle/SonicAdvance2.html"
     }
   ]
 }
