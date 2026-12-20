@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-19",
+  "date": "2026-12-20",
   "events": [
     {
-      "event_date": "1986-12-19",
+      "event_date": "1987-12-20",
       "event_type": "game_release",
-      "title": "Kid Icarus",
-      "platform": "Famicom Disk System",
+      "title": "Phantasy Star",
+      "platform": "Sega Mark III / Master System",
       "region": "Japan",
       "descriptions": {
-        "en": "Nintendo introduced Pit in an action-platforming adventure inspired by Greek mythology, combining vertical climbs and side-scrolling stages on a quest to rescue Palutena.",
-        "hu": "A Nintendo bemutatta Pit karakterét a görög mitológia ihlette akció-platformjátékban, amelyben függőlegesen és oldalirányban haladó pályákon kell megmenteni Palutenát.",
-        "de": "Nintendo stellte Pit in einem von der griechischen Mythologie inspirierten Action-Jump-'n'-Run vor, in dem er vertikale Kletterpassagen und seitlich scrollende Level meistert, um Palutena zu retten.",
-        "el": "Η Nintendo παρουσίασε τον Pit σε μια περιπέτεια δράσης και πλατφόρμας εμπνευσμένη από την ελληνική μυθολογία, με κάθετες αναβάσεις και πίστες οριζόντιας κύλισης για τη διάσωση της Palutena."
+        "en": "Sega began its science-fantasy RPG series with Alis exploring three planets and navigating first-person dungeons.",
+        "hu": "A Sega tudományos-fantasztikus szerepjáték-sorozatának első részében Alis három bolygót jár be, és belső nézetű labirintusokat fedez fel.",
+        "de": "Sega startete seine Science-Fantasy-Rollenspielreihe mit Alis, die drei Planeten bereist und Verliese aus der Ich-Perspektive erkundet.",
+        "el": "Η Sega εγκαινίασε τη σειρά παιχνιδιών ρόλων που συνδυάζει επιστημονική φαντασία και στοιχεία μαγείας, με την Alis να εξερευνά τρεις πλανήτες και λαβυρίνθους σε προοπτική πρώτου προσώπου."
       },
-      "source_url": "https://www.nintendo.com/jp/famicom/software/fmc-ptm/index.html"
+      "source_url": "https://www.sega.jp/history/hard/segamark3/software.html"
     },
     {
-      "event_date": "2002-12-19",
+      "event_date": "1996-12-20",
       "event_type": "game_release",
-      "title": "Sonic Advance 2",
-      "platform": "Game Boy Advance",
+      "title": "Wild Arms",
+      "platform": "PlayStation",
       "region": "Japan",
       "descriptions": {
-        "en": "Sega's handheld sequel emphasized high-speed platforming with a new boost mechanic and introduced Cream the Rabbit and her Chao companion Cheese.",
-        "hu": "A Sega kézikonzolos folytatása az új gyorsítási mechanikával a száguldásra helyezte a hangsúlyt, és bemutatta Creamet, a nyuszit, valamint Chao társát, Cheese-t.",
-        "de": "Segas Handheld-Fortsetzung setzte mit einer neuen Boost-Mechanik auf rasantes Plattformspiel und führte Cream the Rabbit sowie ihren Chao-Begleiter Cheese ein.",
-        "el": "Η συνέχεια της Sega για τη φορητή κονσόλα έδωσε έμφαση στη γρήγορη δράση με έναν νέο μηχανισμό επιτάχυνσης και παρουσίασε την Cream the Rabbit και τον σύντροφό της, τον Chao Cheese."
+        "en": "Media.Vision's RPG combined a Wild West-inspired fantasy world with dungeon puzzles and turn-based battles rendered in 3D.",
+        "hu": "A Media.Vision szerepjátéka a vadnyugat ihlette fantáziavilágot a kazamaták fejtörőivel és háromdimenziós, körökre osztott csatákkal ötvözte.",
+        "de": "Das Rollenspiel von Media.Vision verband eine vom Wilden Westen inspirierte Fantasywelt mit Dungeon-Rätseln und rundenbasierten Kämpfen in 3D.",
+        "el": "Το παιχνίδι ρόλων της Media.Vision συνδύασε έναν φανταστικό κόσμο εμπνευσμένο από την Άγρια Δύση με γρίφους σε λαβυρίνθους και τρισδιάστατες μάχες με γύρους."
       },
-      "source_url": "https://sonic.sega.jp/SonicChannel/gametitle/SonicAdvance2.html"
+      "source_url": "https://blog.ja.playstation.com/?p=1609"
     }
   ]
 }
