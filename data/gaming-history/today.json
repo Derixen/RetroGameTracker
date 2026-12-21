@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-21",
   "events": [
     {
-      "event_date": "1987-12-20",
+      "event_date": "1990-12-21",
       "event_type": "game_release",
-      "title": "Phantasy Star",
-      "platform": "Sega Mark III / Master System",
+      "title": "Pilotwings",
+      "platform": "Super Famicom",
       "region": "Japan",
       "descriptions": {
-        "en": "Sega began its science-fantasy RPG series with Alis exploring three planets and navigating first-person dungeons.",
-        "hu": "A Sega tudományos-fantasztikus szerepjáték-sorozatának első részében Alis három bolygót jár be, és belső nézetű labirintusokat fedez fel.",
-        "de": "Sega startete seine Science-Fantasy-Rollenspielreihe mit Alis, die drei Planeten bereist und Verliese aus der Ich-Perspektive erkundet.",
-        "el": "Η Sega εγκαινίασε τη σειρά παιχνιδιών ρόλων που συνδυάζει επιστημονική φαντασία και στοιχεία μαγείας, με την Alis να εξερευνά τρεις πλανήτες και λαβυρίνθους σε προοπτική πρώτου προσώπου."
+        "en": "Nintendo's early Super Famicom flight simulator challenged players to earn licenses through precision landings, skydiving and rocket belt courses.",
+        "hu": "A Nintendo korai Super Famicom repülésszimulátorában pontos leszállásokkal, ejtőernyős ugrásokkal és rakétahátizsákos feladatokkal lehetett repülési engedélyeket szerezni.",
+        "de": "In Nintendos früher Flugsimulation für das Super Famicom konnten sich Spieler mit präzisen Landungen, Fallschirmsprüngen und Jetpack-Parcours Fluglizenzen verdienen.",
+        "el": "Στον πρώιμο προσομοιωτή πτήσης της Nintendo για το Super Famicom, οι παίκτες αποκτούσαν άδειες πτήσης με προσγειώσεις ακριβείας, άλματα με αλεξίπτωτο και δοκιμασίες με ατομικό προωθητήρα."
       },
-      "source_url": "https://www.sega.jp/history/hard/segamark3/software.html"
+      "source_url": "https://www.mobygames.com/game/6632/pilotwings/releases/snes/"
     },
     {
-      "event_date": "1996-12-20",
+      "event_date": "1997-12-21",
       "event_type": "game_release",
-      "title": "Wild Arms",
-      "platform": "PlayStation",
+      "title": "Yoshi's Story",
+      "platform": "Nintendo 64",
       "region": "Japan",
       "descriptions": {
-        "en": "Media.Vision's RPG combined a Wild West-inspired fantasy world with dungeon puzzles and turn-based battles rendered in 3D.",
-        "hu": "A Media.Vision szerepjátéka a vadnyugat ihlette fantáziavilágot a kazamaták fejtörőivel és háromdimenziós, körökre osztott csatákkal ötvözte.",
-        "de": "Das Rollenspiel von Media.Vision verband eine vom Wilden Westen inspirierte Fantasywelt mit Dungeon-Rätseln und rundenbasierten Kämpfen in 3D.",
-        "el": "Το παιχνίδι ρόλων της Media.Vision συνδύασε έναν φανταστικό κόσμο εμπνευσμένο από την Άγρια Δύση με γρίφους σε λαβυρίνθους και τρισδιάστατες μάχες με γύρους."
+        "en": "Nintendo brought Yoshi to a colorful storybook world where collecting 30 pieces of fruit completes a stage, encouraging exploration rather than a race to the finish.",
+        "hu": "A Nintendo színes mesekönyvvilágba kalauzolta Yoshit, ahol a pályák teljesítéséhez 30 gyümölcsöt kell összegyűjteni, így a játék a felfedezésre ösztönöz.",
+        "de": "Nintendo schickte Yoshi in eine bunte Bilderbuchwelt, in der 30 gesammelte Früchte ein Level abschließen und zum Erkunden statt zum schnellen Erreichen eines Ziels einladen.",
+        "el": "Η Nintendo μετέφερε τον Yoshi σε έναν πολύχρωμο κόσμο παραμυθιού, όπου η συλλογή 30 φρούτων ολοκληρώνει κάθε πίστα και ενθαρρύνει την εξερεύνηση αντί για τη βιασύνη προς τον τερματισμό."
       },
-      "source_url": "https://blog.ja.playstation.com/?p=1609"
+      "source_url": "https://www.mobygames.com/game/3540/yoshis-story/releases/"
     }
   ]
 }
