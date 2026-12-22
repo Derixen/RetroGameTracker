@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "events": [
     {
-      "event_date": "1990-12-21",
+      "event_date": "1989-12-22",
       "event_type": "game_release",
-      "title": "Pilotwings",
-      "platform": "Super Famicom",
+      "title": "Castlevania III: Dracula's Curse (Akumajou Densetsu)",
+      "platform": "Famicom",
       "region": "Japan",
       "descriptions": {
-        "en": "Nintendo's early Super Famicom flight simulator challenged players to earn licenses through precision landings, skydiving and rocket belt courses.",
-        "hu": "A Nintendo korai Super Famicom repülésszimulátorában pontos leszállásokkal, ejtőernyős ugrásokkal és rakétahátizsákos feladatokkal lehetett repülési engedélyeket szerezni.",
-        "de": "In Nintendos früher Flugsimulation für das Super Famicom konnten sich Spieler mit präzisen Landungen, Fallschirmsprüngen und Jetpack-Parcours Fluglizenzen verdienen.",
-        "el": "Στον πρώιμο προσομοιωτή πτήσης της Nintendo για το Super Famicom, οι παίκτες αποκτούσαν άδειες πτήσης με προσγειώσεις ακριβείας, άλματα με αλεξίπτωτο και δοκιμασίες με ατομικό προωθητήρα."
+        "en": "Konami's gothic action-platformer introduced branching routes and playable companions to Trevor Belmont's quest to defeat Dracula.",
+        "hu": "A Konami gótikus akció-platformjátéka elágazó útvonalakkal és irányítható társakkal bővítette Trevor Belmont Drakula elleni küldetését.",
+        "de": "Konamis Gothic-Action-Plattformspiel erweiterte Trevor Belmonts Kampf gegen Dracula um verzweigte Routen und spielbare Begleiter.",
+        "el": "Το γοτθικό παιχνίδι δράσης και πλατφόρμας της Konami εμπλούτισε την αποστολή του Τρέβορ Μπέλμοντ εναντίον του Δράκουλα με διακλαδώσεις στη διαδρομή και συντρόφους που μπορούσε να χειριστεί ο παίκτης."
       },
-      "source_url": "https://www.mobygames.com/game/6632/pilotwings/releases/snes/"
+      "source_url": "https://www.mobygames.com/game/7415/castlevania-iii-draculas-curse/releases/nes/"
     },
     {
-      "event_date": "1997-12-21",
+      "event_date": "1999-12-22",
       "event_type": "game_release",
-      "title": "Yoshi's Story",
-      "platform": "Nintendo 64",
+      "title": "Valkyrie Profile",
+      "platform": "PlayStation",
       "region": "Japan",
       "descriptions": {
-        "en": "Nintendo brought Yoshi to a colorful storybook world where collecting 30 pieces of fruit completes a stage, encouraging exploration rather than a race to the finish.",
-        "hu": "A Nintendo színes mesekönyvvilágba kalauzolta Yoshit, ahol a pályák teljesítéséhez 30 gyümölcsöt kell összegyűjteni, így a játék a felfedezésre ösztönöz.",
-        "de": "Nintendo schickte Yoshi in eine bunte Bilderbuchwelt, in der 30 gesammelte Früchte ein Level abschließen und zum Erkunden statt zum schnellen Erreichen eines Ziels einladen.",
-        "el": "Η Nintendo μετέφερε τον Yoshi σε έναν πολύχρωμο κόσμο παραμυθιού, όπου η συλλογή 30 φρούτων ολοκληρώνει κάθε πίστα και ενθαρρύνει την εξερεύνηση αντί για τη βιασύνη προς τον τερματισμό."
+        "en": "Developed by tri-Ace and published by Enix, this RPG follows the Valkyrie Lenneth as she recruits fallen warriors in a world inspired by Norse mythology.",
+        "hu": "A tri-Ace által fejlesztett és az Enix által kiadott szerepjátékban Lenneth, a valkűr elesett harcosokat toboroz az északi mitológia ihlette világban.",
+        "de": "In diesem von tri-Ace entwickelten und von Enix veröffentlichten Rollenspiel rekrutiert die Walküre Lenneth gefallene Krieger in einer von der nordischen Mythologie inspirierten Welt.",
+        "el": "Σε αυτό το παιχνίδι ρόλων της tri-Ace, που κυκλοφόρησε από την Enix, η Βαλκυρία Λένεθ στρατολογεί πεσόντες πολεμιστές σε έναν κόσμο εμπνευσμένο από τη σκανδιναβική μυθολογία."
       },
-      "source_url": "https://www.mobygames.com/game/3540/yoshis-story/releases/"
+      "source_url": "https://www.mobygames.com/game/3860/valkyrie-profile/releases/"
     }
   ]
 }
