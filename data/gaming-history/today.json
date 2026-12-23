@@ -1,33 +1,33 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "events": [
     {
-      "event_date": "1989-12-22",
+      "event_date": "1997-12-23",
       "event_type": "game_release",
-      "title": "Castlevania III: Dracula's Curse (Akumajou Densetsu)",
-      "platform": "Famicom",
-      "region": "Japan",
-      "descriptions": {
-        "en": "Konami's gothic action-platformer introduced branching routes and playable companions to Trevor Belmont's quest to defeat Dracula.",
-        "hu": "A Konami gótikus akció-platformjátéka elágazó útvonalakkal és irányítható társakkal bővítette Trevor Belmont Drakula elleni küldetését.",
-        "de": "Konamis Gothic-Action-Plattformspiel erweiterte Trevor Belmonts Kampf gegen Dracula um verzweigte Routen und spielbare Begleiter.",
-        "el": "Το γοτθικό παιχνίδι δράσης και πλατφόρμας της Konami εμπλούτισε την αποστολή του Τρέβορ Μπέλμοντ εναντίον του Δράκουλα με διακλαδώσεις στη διαδρομή και συντρόφους που μπορούσε να χειριστεί ο παίκτης."
-      },
-      "source_url": "https://www.mobygames.com/game/7415/castlevania-iii-draculas-curse/releases/nes/"
-    },
-    {
-      "event_date": "1999-12-22",
-      "event_type": "game_release",
-      "title": "Valkyrie Profile",
+      "title": "Gran Turismo",
       "platform": "PlayStation",
       "region": "Japan",
       "descriptions": {
-        "en": "Developed by tri-Ace and published by Enix, this RPG follows the Valkyrie Lenneth as she recruits fallen warriors in a world inspired by Norse mythology.",
-        "hu": "A tri-Ace által fejlesztett és az Enix által kiadott szerepjátékban Lenneth, a valkűr elesett harcosokat toboroz az északi mitológia ihlette világban.",
-        "de": "In diesem von tri-Ace entwickelten und von Enix veröffentlichten Rollenspiel rekrutiert die Walküre Lenneth gefallene Krieger in einer von der nordischen Mythologie inspirierten Welt.",
-        "el": "Σε αυτό το παιχνίδι ρόλων της tri-Ace, που κυκλοφόρησε από την Enix, η Βαλκυρία Λένεθ στρατολογεί πεσόντες πολεμιστές σε έναν κόσμο εμπνευσμένο από τη σκανδιναβική μυθολογία."
+        "en": "Sony launched its landmark racing series with realistic car handling, licensed vehicles and a simulation mode built around buying and upgrading cars.",
+        "hu": "A Sony elindította híres autóverseny-sorozatát, amely élethű vezetési élményt, licencelt autókat, valamint autóvásárlásra és fejlesztésre épülő szimulációs módot kínált.",
+        "de": "Sony startete seine wegweisende Rennspielreihe mit realistischem Fahrverhalten, lizenzierten Fahrzeugen und einem Simulationsmodus, in dem man Autos kaufen und aufrüsten konnte.",
+        "el": "Η Sony εγκαινίασε τη σημαντική σειρά αγώνων αυτοκινήτου με ρεαλιστική οδήγηση, μοντέλα πραγματικών αυτοκινήτων και λειτουργία προσομοίωσης με αγορές και αναβαθμίσεις οχημάτων."
       },
-      "source_url": "https://www.mobygames.com/game/3860/valkyrie-profile/releases/"
+      "source_url": "https://www.gran-turismo.com/jp/products/gt/"
+    },
+    {
+      "event_date": "1997-12-23",
+      "event_type": "game_release",
+      "title": "Tales of Destiny",
+      "platform": "PlayStation",
+      "region": "Japan",
+      "descriptions": {
+        "en": "Namco brought its Tales role-playing series to PlayStation with the adventures of Stahn Aileron, anime-style characters and real-time combat.",
+        "hu": "A Namco a Tales szerepjáték-sorozatot Stahn Aileron kalandjaival, anime stílusú szereplőkkel és valós idejű harcokkal hozta el a PlayStationre.",
+        "de": "Namco brachte seine Tales-Rollenspielreihe mit den Abenteuern von Stahn Aileron, Figuren im Anime-Stil und Echtzeitkämpfen auf die PlayStation.",
+        "el": "Η Namco έφερε τη σειρά παιχνιδιών ρόλων Tales στο PlayStation με τις περιπέτειες του Stahn Aileron, χαρακτήρες σε στιλ άνιμε και μάχες σε πραγματικό χρόνο."
+      },
+      "source_url": "https://www.mobygames.com/game/10900/tales-of-destiny/releases/playstation/"
     }
   ]
 }
